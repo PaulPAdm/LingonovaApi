@@ -1,5 +1,7 @@
 package io.github.paulpope.temulang.services;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -21,4 +23,25 @@ public class JwtService {
                 .compact();
     }
 
+    public String getEmail(String token)  {
+        var claims = getClaims(token);
+       return claims != null ? claims.getSubject() : null;
+    }
+
+    public boolean isTokenValid(String token) {
+        var claims = getClaims(token);
+        return claims != null && claims.getExpiration().after(new Date());
+    }
+
+    private Claims getClaims(String token){
+        try {
+            return Jwts.parserBuilder()
+                    .setSigningKey(key)
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody();
+        } catch (JwtException e) {
+            return null;
+        }
+    }
 }
