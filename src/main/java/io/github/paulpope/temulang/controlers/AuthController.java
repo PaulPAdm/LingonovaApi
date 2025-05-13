@@ -32,7 +32,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> login(@RequestParam LoginRequest request) throws Exception {
+    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest request) throws Exception {
         String token = authService.login(request);
         return  ResponseEntity.ok(Map.of("token", token));
     }
