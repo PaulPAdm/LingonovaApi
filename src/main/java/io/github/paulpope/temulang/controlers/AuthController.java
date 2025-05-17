@@ -1,19 +1,18 @@
 package io.github.paulpope.temulang.controlers;
 
 import io.github.paulpope.temulang.dto.LoginRequest;
+import io.github.paulpope.temulang.dto.LoginResponse;
 import io.github.paulpope.temulang.dto.RegisterRequest;
+import io.github.paulpope.temulang.dto.VerifyRequest;
 import io.github.paulpope.temulang.services.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
-
 @Controller
 @RequestMapping("api/auth")
 public class AuthController {
-    private static final String REGISTER_SUCCESSFULLY = "Registered successfully";
     private final AuthService authService;
 
     @Autowired
@@ -25,15 +24,31 @@ public class AuthController {
     public ResponseEntity<?> register(@RequestBody RegisterRequest request){
         try{
             authService.register(request);
-            return ResponseEntity.ok(REGISTER_SUCCESSFULLY);
+            return ResponseEntity.ok("Registered successfully");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/verify")
+    public ResponseEntity<?> verify(@RequestBody VerifyRequest request){
+        try {
+            authService.verifyAccount(request);
+            return ResponseEntity.ok("Verified successfully");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest request) throws Exception {
-        String token = authService.login(request);
-        return  ResponseEntity.ok(Map.of("token", token));
+    public ResponseEntity<?> login(@RequestBody LoginRequest request){
+        try {
+            String token = authService.login(request);
+            LoginResponse response = new LoginResponse();
+            response.setToken(token);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }
