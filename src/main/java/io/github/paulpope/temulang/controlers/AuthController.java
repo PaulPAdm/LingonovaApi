@@ -1,10 +1,10 @@
 package io.github.paulpope.temulang.controlers;
 
-import io.github.paulpope.temulang.dto.LoginRequest;
-import io.github.paulpope.temulang.dto.LoginResponse;
-import io.github.paulpope.temulang.dto.RegisterRequest;
-import io.github.paulpope.temulang.dto.VerifyRequest;
-import io.github.paulpope.temulang.services.AuthService;
+import io.github.paulpope.temulang.dto.auth.LoginRequest;
+import io.github.paulpope.temulang.dto.auth.LoginResponse;
+import io.github.paulpope.temulang.dto.auth.RegisterRequest;
+import io.github.paulpope.temulang.dto.auth.VerifyRequest;
+import io.github.paulpope.temulang.services.auth.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

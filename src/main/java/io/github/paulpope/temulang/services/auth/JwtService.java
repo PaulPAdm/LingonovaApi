@@ -1,4 +1,4 @@
-package io.github.paulpope.temulang.services;
+package io.github.paulpope.temulang.services.auth;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

@@ -1,15 +1,13 @@
-package io.github.paulpope.temulang.services;
+package io.github.paulpope.temulang.services.auth;
 
-import io.github.paulpope.temulang.dto.LoginRequest;
-import io.github.paulpope.temulang.dto.RegisterRequest;
-import io.github.paulpope.temulang.dto.VerifyRequest;
+import io.github.paulpope.temulang.dto.auth.LoginRequest;
+import io.github.paulpope.temulang.dto.auth.RegisterRequest;
+import io.github.paulpope.temulang.dto.auth.VerifyRequest;
 import io.github.paulpope.temulang.entities.UnverifiedUser;
 import io.github.paulpope.temulang.entities.User;
 import io.github.paulpope.temulang.repositories.UnverifiedUsersRepository;
 import io.github.paulpope.temulang.repositories.UsersRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 

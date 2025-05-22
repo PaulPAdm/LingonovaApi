@@ -1,4 +1,4 @@
-package io.github.paulpope.temulang.services;
+package io.github.paulpope.temulang.services.auth;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;

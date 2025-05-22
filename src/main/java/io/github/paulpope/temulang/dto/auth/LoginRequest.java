@@ -1,4 +1,4 @@
-package io.github.paulpope.temulang.dto;
+package io.github.paulpope.temulang.dto.auth;
 
 public class LoginRequest {
     private String email;

@@ -1,7 +1,8 @@
-package io.github.paulpope.temulang.services;
+package io.github.paulpope.temulang.components;
 
 import io.github.paulpope.temulang.entities.User;
 import io.github.paulpope.temulang.repositories.UsersRepository;
+import io.github.paulpope.temulang.services.auth.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
