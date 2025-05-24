@@ -1,100 +1,90 @@
 package io.github.paulpope.temulang.services.auth;
 
 import io.github.paulpope.temulang.dto.auth.LoginRequest;
+import io.github.paulpope.temulang.dto.auth.LoginResponse;
 import io.github.paulpope.temulang.dto.auth.RegisterRequest;
 import io.github.paulpope.temulang.dto.auth.VerifyRequest;
 import io.github.paulpope.temulang.entities.UnverifiedUser;
 import io.github.paulpope.temulang.entities.User;
-import io.github.paulpope.temulang.repositories.UnverifiedUsersRepository;
-import io.github.paulpope.temulang.repositories.UsersRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.Random;
 
 @Service
 public class AuthService {
-    private final UnverifiedUsersRepository unverifiedUsersRepository;
-    private final UsersRepository usersRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final UsersService usersService;
     private final JwtService jwtService;
-    private final MailSenderService mailSender;
+    private final MailService mailService;
 
     @Autowired
-    public AuthService(UsersRepository usersRepository, MailSenderService mailSender, UnverifiedUsersRepository unverifiedUsersRepository) {
-        this.usersRepository = usersRepository;
-        this.mailSender = mailSender;
-        this.unverifiedUsersRepository = unverifiedUsersRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
-        this.jwtService = new JwtService();
+    public AuthService(MailService mailService,
+                       UsersService usersService,
+                       AuthenticationManager authenticationManager,
+                       PasswordEncoder passwordEncoder,
+                       JwtService jwtService) {
+        this.mailService = mailService;
+        this.usersService = usersService;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+        this.authenticationManager = authenticationManager;
     }
 
-    public void register(RegisterRequest request) throws Exception {
-        if (usersRepository.findByEmail(request.getEmail()).isPresent()){
-            throw new Exception("Email already registered");
-        }
+    public void signUp(RegisterRequest request) {
 
-        var unverifiedUser = new UnverifiedUser();
-        unverifiedUser.setEmail(request.getEmail());
-        unverifiedUser.setPasswordHash(passwordEncoder.encode(request.getPassword()));
-        unverifiedUser.setVerificationCode(generateVerificationCode());
-        unverifiedUser.setCreatedAt(LocalDateTime.now());
-        unverifiedUsersRepository.save(unverifiedUser);
-        sendVerificationCode(request.getEmail());
+        var unverifiedUser = UnverifiedUser
+                .builder()
+                .setEmail(request.getEmail())
+                .setPasswordHash(passwordEncoder.encode(request.getPassword()))
+                .setCreatedAt(LocalDateTime.now())
+                .setVerificationCode(generateVerificationCode())
+                .build();
+
+        usersService.createUnverifiedUser(unverifiedUser);
     }
 
     public void verifyAccount(VerifyRequest request) throws Exception {
-        Optional<UnverifiedUser> optional = unverifiedUsersRepository.findByEmail(request.getEmail());
+        var unverifiedUser = usersService.getUnverifiedUserByEmail(request.getEmail());
 
-        if (optional.isEmpty()) {
-            throw new Exception("Invalid credentials");
-        }
-
-        UnverifiedUser unverifiedUser = optional.get();
         if (!unverifiedUser.getVerificationCode().equals(request.getVerifyCode())) {
             throw new Exception("Invalid credentials");
         }
 
-        User user = new User();
-        user.setEmail(unverifiedUser.getEmail());
-        user.setPasswordHash(unverifiedUser.getPasswordHash());
-        usersRepository.save(user);
-        unverifiedUsersRepository.delete(unverifiedUser);
+        usersService.verifyUser(unverifiedUser);
     }
 
     public void sendVerificationCode(String email) throws Exception {
-        unverifiedUsersRepository.findByEmail(email).ifPresent(unverifiedUser -> {
-            if (unverifiedUser.getCreatedAt().isBefore(LocalDateTime.now().minusMinutes(5))) {
+        var unverifiedUser = usersService.getUnverifiedUserByEmail(email);
+
+            if (unverifiedUser.getCreatedAt().isBefore(LocalDateTime.now().minusMinutes(60))) {
                 String newCode = generateVerificationCode();
                 unverifiedUser.setVerificationCode(newCode);
                 unverifiedUser.setCreatedAt(LocalDateTime.now());
-                unverifiedUsersRepository.save(unverifiedUser);
+                usersService.updateUnverifiedUser(unverifiedUser);
             }
-
-            mailSender.sendVerificationMail(unverifiedUser.getEmail(), unverifiedUser.getVerificationCode());
-        });
+            mailService.sendVerificationMail(unverifiedUser.getEmail(), unverifiedUser.getVerificationCode());
     }
 
-    public String login(LoginRequest request) throws Exception {
-        var userOpt = usersRepository.findByEmail(request.getEmail());
+    public LoginResponse login(LoginRequest request) {
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+                request.getEmail(),
+                request.getPassword()
+        ));
 
-        if (userOpt.isEmpty()){
-            throw new Exception("Invalid credentials");
-        }
+        var user = usersService.userDetailsService().loadUserByUsername(request.getEmail());
 
-        var user = userOpt.get();
-
-        if(!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())){
-            throw new Exception("Invalid credentials");
-        }
-        return jwtService.generateToken(user.getEmail());
+        var jwt = jwtService.generateToken(user);
+        return new LoginResponse(jwt);
     }
 
     private String generateVerificationCode() {
-        int code = 1000 + new Random().nextInt(9000); // 1000–9999
+        int code = 1000 + new Random().nextInt(9000);
         return String.valueOf(code);
     }
 }

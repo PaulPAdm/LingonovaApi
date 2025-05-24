@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface UnverifiedUsersRepository extends JpaRepository<UnverifiedUser,Long> {
     Optional<UnverifiedUser> findByEmail(String email);
+    Boolean existsByEmail(String email);
 }

@@ -14,7 +14,7 @@ public class RegisterRequest {
     public String getPassword() {
         return password;
     }
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPassword(String rawPassword) {
+        this.password = rawPassword;
     }
 }

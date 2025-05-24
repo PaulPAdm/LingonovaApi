@@ -1,7 +1,6 @@
 package io.github.paulpope.temulang.controlers;
 
 import io.github.paulpope.temulang.dto.auth.LoginRequest;
-import io.github.paulpope.temulang.dto.auth.LoginResponse;
 import io.github.paulpope.temulang.dto.auth.RegisterRequest;
 import io.github.paulpope.temulang.dto.auth.VerifyRequest;
 import io.github.paulpope.temulang.services.auth.AuthService;
@@ -21,17 +20,18 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody RegisterRequest request){
-        try{
-            authService.register(request);
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        try {
+            authService.signUp(request);
             return ResponseEntity.ok("Registered successfully");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+    @RequestMapping
 
     @PostMapping("/verify")
-    public ResponseEntity<?> verify(@RequestBody VerifyRequest request){
+    public ResponseEntity<?> verify(@RequestBody VerifyRequest request) {
         try {
             authService.verifyAccount(request);
             return ResponseEntity.ok("Verified successfully");
@@ -40,12 +40,20 @@ public class AuthController {
         }
     }
 
+    @PostMapping("/send-verification-code")
+    public ResponseEntity<?> sendVerifyCode(@RequestParam String email) {
+        try {
+            authService.sendVerificationCode(email);
+            return ResponseEntity.ok("Verification code sent successfully");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request){
         try {
-            String token = authService.login(request);
-            LoginResponse response = new LoginResponse();
-            response.setToken(token);
+            var response = authService.login(request);
             return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
