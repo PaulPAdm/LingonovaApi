@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Random;
 
+//TODO Проброс некоторых ошибок дальше и обработка некоторых ошибок тут
+
 @Service
 public class AuthService {
     private final PasswordEncoder passwordEncoder;

@@ -1,6 +1,6 @@
-package io.github.paulpope.temulang.books.repositories;
+package io.github.paulpope.temulang.library.repositories;
 
-import io.github.paulpope.temulang.books.entities.Book;
+import io.github.paulpope.temulang.library.entities.Book;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface BooksRepository extends JpaRepository<Book,Long> {

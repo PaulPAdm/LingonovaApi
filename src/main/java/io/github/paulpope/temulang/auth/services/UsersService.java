@@ -10,30 +10,31 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+//TODO проброс ошибок в сигнатуру методов
 @Service
 public class UsersService {
-    private final UsersRepository usersRepository;
+    private final UsersRepository verifiedUsersRepository;
     private final UnverifiedUsersRepository unverifiedUsersRepository;
 
     @Autowired
-    public UsersService(UsersRepository usersRepository, UnverifiedUsersRepository unverifiedUsersRepository) {
-        this.usersRepository = usersRepository;
+    public UsersService(UsersRepository verifiedUsersRepository, UnverifiedUsersRepository unverifiedUsersRepository) {
+        this.verifiedUsersRepository = verifiedUsersRepository;
         this.unverifiedUsersRepository = unverifiedUsersRepository;
     }
 
     public UnverifiedUser createUnverifiedUser(UnverifiedUser unverifiedUser) {
-        if (usersRepository.existsByEmail(unverifiedUser.getEmail())) {
+        if (verifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
             throw new RuntimeException("Пользователь с таким email уже зарегистрирован");
         }
         if ( unverifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
-            updateUnverifiedUser(unverifiedUser);
+            updateUnverifiedUser(unverifiedUser); //TODO Выброс ошибки и обработка ее в AuthService
         }
 
         return unverifiedUsersRepository.save(unverifiedUser);
     }
 
     public User verifyUser(UnverifiedUser unverifiedUser) {
-        if (usersRepository.existsByEmail(unverifiedUser.getEmail())) {
+        if (verifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
             throw new RuntimeException("Пользователь с таким email уже верифицирован");
         }
         if (!unverifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
@@ -45,12 +46,12 @@ public class UsersService {
                 .setPasswordHash(unverifiedUser.getPasswordHash())
                 .createUser();
 
-        unverifiedUsersRepository.delete(unverifiedUser);
-        return usersRepository.save(user);
+        unverifiedUsersRepository.deleteByEmail(unverifiedUser.getEmail());
+        return verifiedUsersRepository.save(user);
     }
 
     public User getUserByEmail(String email) {
-        return usersRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
+        return verifiedUsersRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
     }
 
     public UnverifiedUser getUnverifiedUserByEmail(String email) {

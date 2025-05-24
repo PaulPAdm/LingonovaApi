@@ -1,4 +1,4 @@
-package io.github.paulpope.temulang.books.entities;
+package io.github.paulpope.temulang.library.entities;
 
 import jakarta.persistence.*;
 
