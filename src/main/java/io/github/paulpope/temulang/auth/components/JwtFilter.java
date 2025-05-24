@@ -1,8 +1,8 @@
-package io.github.paulpope.temulang.components;
+package io.github.paulpope.temulang.auth.components;
 
 
-import io.github.paulpope.temulang.services.auth.JwtService;
-import io.github.paulpope.temulang.services.auth.UsersService;
+import io.github.paulpope.temulang.auth.services.JwtService;
+import io.github.paulpope.temulang.auth.services.UsersService;
 import io.micrometer.common.lang.NonNull;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

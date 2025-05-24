@@ -1,9 +1,9 @@
-package io.github.paulpope.temulang.services.auth;
+package io.github.paulpope.temulang.auth.services;
 
-import io.github.paulpope.temulang.entities.UnverifiedUser;
-import io.github.paulpope.temulang.entities.User;
-import io.github.paulpope.temulang.repositories.UnverifiedUsersRepository;
-import io.github.paulpope.temulang.repositories.UsersRepository;
+import io.github.paulpope.temulang.auth.entities.UnverifiedUser;
+import io.github.paulpope.temulang.auth.entities.User;
+import io.github.paulpope.temulang.auth.repositories.UnverifiedUsersRepository;
+import io.github.paulpope.temulang.auth.repositories.UsersRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;

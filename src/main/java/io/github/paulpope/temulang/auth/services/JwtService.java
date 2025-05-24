@@ -1,6 +1,6 @@
-package io.github.paulpope.temulang.services.auth;
+package io.github.paulpope.temulang.auth.services;
 
-import io.github.paulpope.temulang.entities.User;
+import io.github.paulpope.temulang.auth.entities.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;

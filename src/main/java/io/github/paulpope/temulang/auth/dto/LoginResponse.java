@@ -1,4 +1,4 @@
-package io.github.paulpope.temulang.dto.auth;
+package io.github.paulpope.temulang.auth.dto;
 
 public class LoginResponse {
     private String token;

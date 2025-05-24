@@ -1,8 +1,7 @@
-package io.github.paulpope.temulang.configs;
+package io.github.paulpope.temulang.auth.configs;
 
-import io.github.paulpope.temulang.components.JwtFilter;
-import io.github.paulpope.temulang.services.auth.JwtService;
-import io.github.paulpope.temulang.services.auth.UsersService;
+import io.github.paulpope.temulang.auth.components.JwtFilter;
+import io.github.paulpope.temulang.auth.services.UsersService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,8 +12,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;

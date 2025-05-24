@@ -1,6 +1,6 @@
-package io.github.paulpope.temulang.repositories;
+package io.github.paulpope.temulang.auth.repositories;
 
-import io.github.paulpope.temulang.entities.User;
+import io.github.paulpope.temulang.auth.entities.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

@@ -1,11 +1,10 @@
-package io.github.paulpope.temulang.services.auth;
+package io.github.paulpope.temulang.auth.services;
 
-import io.github.paulpope.temulang.dto.auth.LoginRequest;
-import io.github.paulpope.temulang.dto.auth.LoginResponse;
-import io.github.paulpope.temulang.dto.auth.RegisterRequest;
-import io.github.paulpope.temulang.dto.auth.VerifyRequest;
-import io.github.paulpope.temulang.entities.UnverifiedUser;
-import io.github.paulpope.temulang.entities.User;
+import io.github.paulpope.temulang.auth.dto.LoginRequest;
+import io.github.paulpope.temulang.auth.dto.LoginResponse;
+import io.github.paulpope.temulang.auth.dto.RegisterRequest;
+import io.github.paulpope.temulang.auth.dto.VerifyRequest;
+import io.github.paulpope.temulang.auth.entities.UnverifiedUser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
