@@ -1,6 +1,7 @@
 package io.github.paulpope.temulang.library.services;
 
 import io.github.paulpope.temulang.library.dto.LessonResponse;
+import io.github.paulpope.temulang.library.entities.Book;
 import io.github.paulpope.temulang.library.entities.Lesson;
 import io.github.paulpope.temulang.library.repositories.BooksRepository;
 import io.github.paulpope.temulang.library.repositories.LessonsRepository;
@@ -23,15 +24,15 @@ public class LibraryService {
     }
 
     public ResponseEntity<?> getAllLessonsByBookId(int bookId) {
-       List<Lesson> lessons= lessonsRepository.findAllByBookId(bookId);
+       var book = booksRepository.findById(bookId);
        List<LessonResponse> responses = new ArrayList<>();
-       for (Lesson lesson : lessons) {
+
+       for (Lesson lesson : book.getLessons()) {
            var response = LessonResponse
                    .builder()
                    .setLessonNumber(lesson.getNumber())
                    .setLessonTitle(lesson.getTitle())
                    .build();
-
            responses.add(response);
        }
        return ResponseEntity.ok(responses);

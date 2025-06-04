@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 public class UnverifiedUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private String email;
 
@@ -20,17 +20,26 @@ public class UnverifiedUser {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    public UnverifiedUser() {
+    }
+
+    protected UnverifiedUser(UnverifiedUserBuilder builder) {
+        this.id = builder.id;
+        this.email = builder.email;
+        this.passwordHash = builder.passwordHash;
+        this.verificationCode = builder.verificationCode;
+        this.createdAt = builder.createdAt;
+    }
+
     public static UnverifiedUserBuilder builder() {
         return new UnverifiedUserBuilder();
     }
 
-    protected UnverifiedUser() {}
-
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -67,7 +76,7 @@ public class UnverifiedUser {
     }
 
     public static class UnverifiedUserBuilder {
-        private int id;
+        private Long id;
         private String email;
         private String passwordHash;
         private String verificationCode;
@@ -94,13 +103,7 @@ public class UnverifiedUser {
         }
 
         public UnverifiedUser build() {
-            var unverifiedUser = new UnverifiedUser();
-            unverifiedUser.setId(id);
-            unverifiedUser.setEmail(email);
-            unverifiedUser.setPasswordHash(passwordHash);
-            unverifiedUser.setVerificationCode(verificationCode);
-            unverifiedUser.setCreatedAt(createdAt);
-            return unverifiedUser;
+            return new UnverifiedUser(this);
         }
     }
 }

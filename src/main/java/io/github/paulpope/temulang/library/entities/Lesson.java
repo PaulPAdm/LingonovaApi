@@ -2,12 +2,15 @@ package io.github.paulpope.temulang.library.entities;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "lessons")
 public class Lesson {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(name = "title")
     private String title;
@@ -15,14 +18,19 @@ public class Lesson {
     @Column(name = "number")
     private int number;
 
-    @Column(name = "book_id")
-    private int bookId;
+    @ManyToMany
+    @JoinTable(
+            name = "lesson_words",
+            joinColumns = @JoinColumn(name = "lesson_id"),
+            inverseJoinColumns = @JoinColumn(name = "word_id")
+    )
+    private List<Word> words = new ArrayList<>();
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
@@ -42,11 +50,11 @@ public class Lesson {
         this.number = number;
     }
 
-    public int getBookId() {
-        return bookId;
+    public List<Word> getWords() {
+        return words;
     }
 
-    public void setBookId(int bookId) {
-        this.bookId = bookId;
+    public void setWords(List<Word> words) {
+        this.words = words;
     }
 }

@@ -10,7 +10,10 @@ public class LessonResponse {
         return new LessonResponseBuilder();
     }
 
-    private LessonResponse() {}
+    private LessonResponse(LessonResponseBuilder builder) {
+        this.lessonNumber = builder.lessonNumber;
+        this.lessonTitle = builder.lessonTitle;
+    }
 
     public int getLessonNumber() {
         return lessonNumber;
@@ -43,10 +46,7 @@ public class LessonResponse {
         }
 
         public LessonResponse build() {
-            var response = new LessonResponse();
-            response.setLessonNumber(lessonNumber);
-            response.setLessonTitle(lessonTitle);
-            return response;
+            return new LessonResponse(this);
         }
     }
 }

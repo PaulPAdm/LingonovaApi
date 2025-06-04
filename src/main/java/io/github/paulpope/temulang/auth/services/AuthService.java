@@ -14,7 +14,8 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.Random;
 
-//TODO Проброс некоторых ошибок дальше и обработка некоторых ошибок тут
+//TODO: Проброс некоторых ошибок дальше и обработка некоторых ошибок тут.
+//TODO: Создать кастомные ошибки.
 
 @Service
 public class AuthService {

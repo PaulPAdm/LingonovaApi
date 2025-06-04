@@ -11,14 +11,20 @@ import java.util.List;
 public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     private String email;
 
     @Column(name = "password_hash")
     private String passwordHash;
 
-    protected User(){}
+    public User() {
+    }
+
+    protected User(UserBuilder builder) {
+        this.email = builder.email;
+        this.passwordHash = builder.passwordHash;
+    }
 
     public static UserBuilder builder(){
         return new UserBuilder();
@@ -66,10 +72,7 @@ public class User implements UserDetails {
         }
 
         public User createUser() {
-            var user = new User();
-            user.setEmail(email);
-            user.setPasswordHash(passwordHash);
-            return user;
+            return new  User(this);
         }
     }
 }

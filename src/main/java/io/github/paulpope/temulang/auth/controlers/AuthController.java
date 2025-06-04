@@ -9,6 +9,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+//TODO: Создать @ExceptionHandler для своих скастомных ошибок
+//TODO: Убрать try/catch из endPoint-ов
+//TODO: Отправлять понятную ошибку с телом (Не знаю точно. Нужно посмотреть как это делается)
+
 @Controller
 @RequestMapping("api/auth")
 public class AuthController {

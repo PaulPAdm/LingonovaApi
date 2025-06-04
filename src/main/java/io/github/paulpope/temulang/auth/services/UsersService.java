@@ -4,6 +4,7 @@ import io.github.paulpope.temulang.auth.entities.UnverifiedUser;
 import io.github.paulpope.temulang.auth.entities.User;
 import io.github.paulpope.temulang.auth.repositories.UnverifiedUsersRepository;
 import io.github.paulpope.temulang.auth.repositories.UsersRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -11,7 +12,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 //TODO проброс ошибок в сигнатуру методов
+//TODO: Создать кастомные ошибки.
+
 @Service
+@Transactional
 public class UsersService {
     private final UsersRepository verifiedUsersRepository;
     private final UnverifiedUsersRepository unverifiedUsersRepository;
