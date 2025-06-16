@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-
+//TODO: По аналогии с остальными
 @Service
 public class InformationService {
     private final FactsRepository factsRepository;

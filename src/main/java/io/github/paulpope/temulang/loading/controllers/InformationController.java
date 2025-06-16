@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+//TODO: По аналогии с остальными
 @RestController
 @RequestMapping("api")
 public class InformationController {

@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 //TODO: Убрать try/catch из endPoint-ов
 //TODO: Refresh tokens
 
-@Controller
+@RestController
 @RequestMapping("api/auth")
 public class AuthController {
     private final AuthService authService;
