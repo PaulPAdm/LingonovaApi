@@ -2,6 +2,7 @@ package io.github.paulpope.temulang.auth.services;
 
 import io.github.paulpope.temulang.auth.entities.UnverifiedUser;
 import io.github.paulpope.temulang.auth.entities.User;
+import io.github.paulpope.temulang.auth.exceptions.RegistrationConflictException;
 import io.github.paulpope.temulang.auth.repositories.UnverifiedUsersRepository;
 import io.github.paulpope.temulang.auth.repositories.UsersRepository;
 import jakarta.transaction.Transactional;
@@ -11,8 +12,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-//TODO проброс ошибок в сигнатуру методов
-//TODO: Создать кастомные ошибки.
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -28,34 +28,65 @@ public class UsersService {
 
     public UnverifiedUser createUnverifiedUser(UnverifiedUser unverifiedUser) {
         if (verifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
-            throw new RuntimeException("Пользователь с таким email уже зарегистрирован");
+            throw new RegistrationConflictException("Пользователь с таким email уже зарегистрирован");
         }
-        if ( unverifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
-            updateUnverifiedUser(unverifiedUser); //TODO Выброс ошибки и обработка ее в AuthService
+        if (unverifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
+            throw new RegistrationConflictException("Не верифицированный пользователь уже существует");
         }
 
         return unverifiedUsersRepository.save(unverifiedUser);
     }
 
-    public User verifyUser(UnverifiedUser unverifiedUser) {
-        if (verifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
-            throw new RuntimeException("Пользователь с таким email уже верифицирован");
+    public void deleteUnverifiedUser(UnverifiedUser unverifiedUser) {
+        unverifiedUsersRepository.delete(unverifiedUser);
+    }
+
+    public void deleteUnverifiedUserByEmail(String email) {
+        if (!unverifiedUsersRepository.existsByEmail(email)) {
+            throw new RuntimeException("Не верифицированный пользователь для удаления не найден");
         }
+        unverifiedUsersRepository.deleteByEmail(email);
+    }
+
+    public User createVerifiedUser(UnverifiedUser unverifiedUser) {
+        if (verifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
+            throw new RegistrationConflictException("Пользователь с таким email уже верифицирован");
+        }
+
         if (!unverifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
-            throw new RuntimeException("Пользователь c таким email еще не зарегистрирован");
+            throw new RegistrationConflictException("Пользователь c таким email еще не зарегистрирован");
         }
 
         var user = User.builder()
-                .setEmail(unverifiedUser.getEmail())
-                .setPasswordHash(unverifiedUser.getPasswordHash())
-                .createUser();
+                .email(unverifiedUser.getEmail())
+                .passwordHash(unverifiedUser.getPasswordHash())
+                .build();
 
-        unverifiedUsersRepository.deleteByEmail(unverifiedUser.getEmail());
         return verifiedUsersRepository.save(user);
+    }
+
+    public void deleteVerifiedUser(User user) {
+        verifiedUsersRepository.delete(user);
+    }
+
+    public void deleteVerifiedUserByEmail(String email) {
+        if (!unverifiedUsersRepository.existsByEmail(email)) {
+            throw new RuntimeException("Пользователь для удаления не найден");
+        }
+
+        verifiedUsersRepository.deleteByEmail(email);
+    }
+
+    public boolean isUserVerified(String email) {
+        return verifiedUsersRepository.existsByEmail(email);
     }
 
     public User getUserByEmail(String email) {
         return verifiedUsersRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
+    }
+
+    public boolean isUserInVerifyingProcess(String email) {
+        return unverifiedUsersRepository.existsByEmail(email);
     }
 
     public UnverifiedUser getUnverifiedUserByEmail(String email) {
@@ -67,10 +98,10 @@ public class UsersService {
     }
 
     public UnverifiedUser updateUnverifiedUser(UnverifiedUser unverifiedUser) {
-        var oldUnverifiedUser = unverifiedUsersRepository.findByEmail(unverifiedUser.getEmail());
+        Optional<UnverifiedUser> oldUnverifiedUser = unverifiedUsersRepository.findByEmail(unverifiedUser.getEmail());
 
         if (oldUnverifiedUser.isEmpty()) {
-            throw new RuntimeException("Пользователь с таким email не найден");
+            throw new RegistrationConflictException("Пользователь с таким email не найден");
         }
 
         unverifiedUser.setId(oldUnverifiedUser.get().getId());

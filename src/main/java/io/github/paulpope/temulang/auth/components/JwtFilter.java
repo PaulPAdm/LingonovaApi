@@ -1,6 +1,7 @@
 package io.github.paulpope.temulang.auth.components;
 
 
+import io.github.paulpope.temulang.auth.exceptions.InvalidTokenException;
 import io.github.paulpope.temulang.auth.services.JwtService;
 import io.github.paulpope.temulang.auth.services.UsersService;
 import io.micrometer.common.lang.NonNull;
@@ -69,6 +70,10 @@ public class JwtFilter extends OncePerRequestFilter {
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 context.setAuthentication(authToken);
                 SecurityContextHolder.setContext(context);
+            }
+            else {
+                SecurityContextHolder.clearContext();
+                throw new InvalidTokenException("Invalid token");
             }
         }
         filterChain.doFilter(request, response);

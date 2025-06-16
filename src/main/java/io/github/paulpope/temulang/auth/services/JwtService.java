@@ -18,10 +18,9 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
-        if(userDetails instanceof User customUserDetails){
+        if (userDetails instanceof User customUserDetails) {
             //claims.put("age", customUserDetails.getAge());
         }
         return generateToken(claims, userDetails);
@@ -66,7 +65,8 @@ public class JwtService {
         return extractClaim(token, Claims::getExpiration);
     }
 
-    private Key getSigningKey(){
+    //TODO: Важно сделать нормальный ключ подписи
+    private Key getSigningKey() {
         byte[] keyBytes = Decoders.BASE64.decode("supersecurerandomkeyof32bytesminimumBoberDemonSzluha"); //TODO сделать чтобы подкреплялся с компьютера
         return Keys.hmacShaKeyFor(keyBytes);
     }
