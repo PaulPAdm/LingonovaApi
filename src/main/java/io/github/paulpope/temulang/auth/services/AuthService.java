@@ -54,6 +54,8 @@ public class AuthService {
         } else {
             usersService.createUnverifiedUser(unverifiedUser);
         }
+
+        sendVerificationCode(request.getEmail());
         return new RegisterResponse("User registered successfully");
     }
 
@@ -68,7 +70,7 @@ public class AuthService {
         return new VerifyResponse("User verified successfully");
     }
 
-    public void sendVerificationCode(String email) {
+    public SendVerifyMailResponse sendVerificationCode(String email) {
         var unverifiedUser = usersService.getUnverifiedUserByEmail(email);
 
         if (unverifiedUser.getCreatedAt().isBefore(LocalDateTime.now().minusMinutes(60))) {
@@ -78,13 +80,16 @@ public class AuthService {
             usersService.updateUnverifiedUser(unverifiedUser);
         }
         mailService.sendVerificationMail(unverifiedUser.getEmail(), unverifiedUser.getVerificationCode());
+        return new SendVerifyMailResponse(email,"Code send successfully");
     }
 
     public LoginResponse login(LoginRequest request) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                 request.getEmail(),
                 request.getPassword()
-        ));
+        )
+
+        );
 
         var user = usersService.userDetailsService().loadUserByUsername(request.getEmail());
 

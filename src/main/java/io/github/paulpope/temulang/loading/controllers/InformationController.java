@@ -11,7 +11,7 @@ import java.util.List;
 
 //TODO: По аналогии с остальными
 @RestController
-@RequestMapping("api")
+@RequestMapping("/api")
 public class InformationController {
     private final InformationService informationService;
     

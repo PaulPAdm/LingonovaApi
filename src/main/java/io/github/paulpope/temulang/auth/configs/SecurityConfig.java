@@ -49,7 +49,7 @@ public class SecurityConfig {
                 }))
 
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("api/auth/**", "/error", "api/facts/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/error", "/api/facts/**").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(STATELESS))
                 .authenticationProvider(authenticationProvider())

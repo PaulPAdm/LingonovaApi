@@ -11,16 +11,16 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "lessons")
-public class Lesson {
+public class Lesson  {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "title")
-    private String title;
-
     @Column(name = "number")
     private int number;
+
+    @Column(name = "title")
+    private String title;
 
     @ManyToMany
     @JoinTable(
@@ -28,5 +28,8 @@ public class Lesson {
             joinColumns = @JoinColumn(name = "lesson_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id")
     )
-    private List<Word> words = new ArrayList<>();
+    private List<Word> newWords = new ArrayList<>();
+
+    @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Exercise> exercises = new ArrayList<>();
 }
