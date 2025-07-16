@@ -22,11 +22,7 @@ public class ExerciseResponseFactory implements ResponseFactory<ExerciseResponse
     public ExerciseResponse from(Exercise exercise) {
         switch (exercise.getType()) {
             case MATCH_WORDS -> {
-
                 return new MatchExerciseResponse(responseFactory.fromList(exercise.getLesson().getNewWords()));
-            }
-            case NEW_WORDS_CARDS, FLIP_FLOP_CARDS -> {
-                throw new UnsupportedOperationException("Not supported yet.");
             }
             default -> throw new UnsupportedOperationException("Not supported yet.");
         }

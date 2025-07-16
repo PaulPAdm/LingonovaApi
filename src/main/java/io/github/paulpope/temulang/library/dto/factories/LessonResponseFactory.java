@@ -1,9 +1,7 @@
 package io.github.paulpope.temulang.library.dto.factories;
 
 import io.github.paulpope.temulang.library.dto.responses.LessonResponse;
-import io.github.paulpope.temulang.library.dto.responses.Response;
 import io.github.paulpope.temulang.library.entities.Lesson;
-import io.github.paulpope.temulang.library.repositories.LessonsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
