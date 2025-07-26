@@ -2,16 +2,20 @@ package io.github.paulpope.lingonova.library.entities;
 
 import io.github.paulpope.lingonova.library.ExerciseType;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
+
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
 @Entity
 @Table(name = "exercises", schema = "library")
 @Inheritance(strategy = InheritanceType.JOINED)
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor (access = AccessLevel.PROTECTED)
 public abstract class Exercise {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,10 +26,9 @@ public abstract class Exercise {
 
     @Column(name = "type", nullable = false)
     @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     private ExerciseType type;
 
     @Column(name = "created_at")
-    private java.time.LocalDateTime createdAt = java.time.LocalDateTime.now();
-
-
+    private LocalDateTime createdAt = LocalDateTime.now();
 }

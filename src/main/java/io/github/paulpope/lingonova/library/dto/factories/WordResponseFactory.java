@@ -18,13 +18,4 @@ public class WordResponseFactory implements ResponseFactory<WordResponse, Word>{
                 word.getTranslationsString()
         );
     }
-
-    @Override
-    public List<WordResponse> fromList(List<Word> words) {
-        List<WordResponse> responses = new ArrayList<>();
-        for (Word word : words) {
-            responses.add(from(word));
-        }
-        return responses;
-    }
 }

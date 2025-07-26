@@ -4,6 +4,8 @@ import io.github.paulpope.lingonova.library.Language;
 import io.github.paulpope.lingonova.library.LanguageLevel;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +13,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PUBLIC)
 @Entity
 @Table(name = "words")
 public class Word {
@@ -26,6 +29,7 @@ public class Word {
     private String context;
 
     @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "language_level", nullable = false)
     private LanguageLevel languageLevel;
 
@@ -33,6 +37,7 @@ public class Word {
     private Float difficultyScore;
 
     @Enumerated(EnumType.STRING)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(name = "language", nullable = false)
     private Language language;
 

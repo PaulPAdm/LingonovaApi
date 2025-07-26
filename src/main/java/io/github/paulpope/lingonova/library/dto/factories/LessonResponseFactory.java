@@ -5,8 +5,6 @@ import io.github.paulpope.lingonova.library.entities.Lesson;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 @Component
 public class LessonResponseFactory implements ResponseFactory<LessonResponse, Lesson> {
     private final ExerciseResponseFactory responseFactory;
@@ -23,10 +21,5 @@ public class LessonResponseFactory implements ResponseFactory<LessonResponse, Le
                 lesson.getTitle(),
                 responseFactory.fromList(lesson.getExercises())
         );
-    }
-
-    @Override
-    public List<LessonResponse> fromList(List<Lesson> exercises) {
-        return List.of();
     }
 }

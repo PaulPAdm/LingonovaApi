@@ -9,6 +9,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PUBLIC)
 @Entity
 @Table(name = "lessons")
 public class Lesson  {
@@ -22,7 +23,7 @@ public class Lesson  {
     @Column(name = "title")
     private String title;
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "lesson_words",
             joinColumns = @JoinColumn(name = "lesson_id"),
