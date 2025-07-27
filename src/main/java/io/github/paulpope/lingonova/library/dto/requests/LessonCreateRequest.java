@@ -13,5 +13,5 @@ public class LessonCreateRequest implements Request {
     private int number;
     private String title;
     private List<WordCreateRequest> words;
-    private List<ExerciseCreateRequest> exercises;
+    private List<ExerciseCreateRequest> exercises; //TODO Сделать редактирование картинок
 }

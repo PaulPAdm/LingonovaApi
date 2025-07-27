@@ -28,6 +28,6 @@ public class LibraryEditorService {
 
     public void createLesson(LessonCreateRequest request) {
         Lesson lesson = lessonEntityFactory.from(request); //TODO: Переписать EditorApi
-        lessonsRepository.save(lesson);
+        lessonsRepository.save(lesson); //TODO отделить от Library, Сделать добавление картинок с запроса
     }
 }

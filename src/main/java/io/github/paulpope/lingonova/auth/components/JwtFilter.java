@@ -32,7 +32,7 @@ public class JwtFilter extends OncePerRequestFilter {
     public JwtFilter(JwtService jwtService, UsersService usersService) {
         this.jwtService = jwtService;
         this.usersService = usersService;
-    }
+    }//TODO Сделать роли пользователей
 
     @Override
     protected void doFilterInternal(

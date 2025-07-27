@@ -26,7 +26,6 @@ public abstract class Exercise {
 
     @Column(name = "type", nullable = false)
     @Enumerated(EnumType.STRING)
-    @JdbcType(PostgreSQLEnumJdbcType.class)
     private ExerciseType type;
 
     @Column(name = "created_at")

@@ -29,16 +29,14 @@ public class Word {
     private String context;
 
     @Enumerated(EnumType.STRING)
-    @JdbcType(PostgreSQLEnumJdbcType.class)
-    @Column(name = "language_level", nullable = false)
+    @Column(name = "language_level", nullable = false) //TODO Когда буду использовать миграции сделать не нулабле
     private LanguageLevel languageLevel;
 
     @Column(name = "difficulty_score")
     private Float difficultyScore;
 
     @Enumerated(EnumType.STRING)
-    @JdbcType(PostgreSQLEnumJdbcType.class)
-    @Column(name = "language", nullable = false)
+    @Column(name = "language", nullable = false) //TODO Когда буду использовать миграции сделать не нулабле
     private Language language;
 
     @OneToMany(cascade =  CascadeType.ALL, orphanRemoval = true)
