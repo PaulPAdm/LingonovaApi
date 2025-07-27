@@ -3,6 +3,7 @@ package io.github.paulpope.lingonova.library.controllers;
 import io.github.paulpope.lingonova.library.dto.responses.LessonResponse;
 import io.github.paulpope.lingonova.library.services.LibraryService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,5 +31,9 @@ public class LibraryController {
     @GetMapping("/lesson/{lessonNumber}")
     public LessonResponse findLessonByLessonNumber(@PathVariable int lessonNumber) {
         return libraryService.findLessonByNumber(lessonNumber);
+    }
+    @GetMapping("/lesson/image/{imageName}")
+    public ResponseEntity<byte[]> findLessonByImageName(@PathVariable String imageName) {
+        return libraryService.getLessonImage(imageName);
     }
 }

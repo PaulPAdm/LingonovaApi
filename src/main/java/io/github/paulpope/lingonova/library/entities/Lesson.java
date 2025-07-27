@@ -11,7 +11,7 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PUBLIC)
 @Entity
-@Table(name = "lessons")
+@Table(name = "lessons", schema = "library")
 public class Lesson  {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,9 +23,13 @@ public class Lesson  {
     @Column(name = "title")
     private String title;
 
+    @Column(name = "image_name")
+    private String imageName;
+
     @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "lesson_words",
+            schema = "library",
             joinColumns = @JoinColumn(name = "lesson_id"),
             inverseJoinColumns = @JoinColumn(name = "word_id")
     )

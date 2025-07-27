@@ -10,5 +10,6 @@ import java.util.List;
 public class LessonResponse implements Response{
     private int number;
     private String title;
+    private String imageName;
     private List<ExerciseResponse> exercises;
 }

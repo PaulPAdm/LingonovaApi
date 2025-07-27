@@ -23,6 +23,7 @@ public class LessonEntityFactory implements EntityFactory<LessonCreateRequest, L
                 request.getId(),
                 request.getNumber(),
                 request.getTitle(),
+                "lesson_"+request.getNumber()+".png",
                 wordsEntityFactory.fromList(request.getWords()),
                 exerciseEntityFactory.fromList(request.getExercises())
         );

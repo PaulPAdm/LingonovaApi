@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Entity
-@Table(name = "unverified_users")
+@Table(name = "unverified_users", schema = "auth")
 public class UnverifiedUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

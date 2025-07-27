@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PUBLIC)
 @Entity
-@Table(name = "words")
+@Table(name = "words", schema = "library")
 public class Word {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -44,6 +44,7 @@ public class Word {
     @OneToMany(cascade =  CascadeType.ALL, orphanRemoval = true)
     @JoinTable(
             name = "translations",
+            schema = "library",
             joinColumns = @JoinColumn(name = "source_word_id"),
             inverseJoinColumns = @JoinColumn(name = "target_word_id")
     )

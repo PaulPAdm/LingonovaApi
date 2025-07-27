@@ -19,6 +19,7 @@ public class LessonResponseFactory implements ResponseFactory<LessonResponse, Le
         return new LessonResponse(
                 lesson.getNumber(),
                 lesson.getTitle(),
+                lesson.getImageName(),
                 responseFactory.fromList(lesson.getExercises())
         );
     }
