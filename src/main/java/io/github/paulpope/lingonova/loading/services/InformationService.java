@@ -1,5 +1,7 @@
 package io.github.paulpope.lingonova.loading.services;
 
+import io.github.paulpope.lingonova.library.Language;
+import io.github.paulpope.lingonova.loading.dto.responses.FactResponse;
 import io.github.paulpope.lingonova.loading.repositories.FactsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,12 +18,17 @@ public class InformationService {
         this.factsRepository = factsRepository;
     }
 
-    public List<String> getRandomFacts(String language) {
-       var facts = factsRepository.find5RandomFactsByLanguage(language);
+    public FactResponse getRandomFact(Language language) {
+        var fact = factsRepository.findRandomFactByLanguage(language.name());
+        return new FactResponse(fact.getFact());
+    }
 
-       List<String> stringFacts = new ArrayList<>();
+    public List<FactResponse> getRandomFacts(Language language) {
+       var facts = factsRepository.find5RandomFactsByLanguage(language.name());
+
+       List<FactResponse> stringFacts = new ArrayList<>();
        for (var fact : facts) {
-           stringFacts.add(fact.getFact());
+           stringFacts.add(new FactResponse(fact.getFact()));
        }
        return stringFacts;
     }
