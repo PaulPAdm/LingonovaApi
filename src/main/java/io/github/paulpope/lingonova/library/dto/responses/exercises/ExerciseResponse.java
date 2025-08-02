@@ -1,7 +1,7 @@
 package io.github.paulpope.lingonova.library.dto.responses.exercises;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import io.github.paulpope.lingonova.library.dto.responses.Response;
+import io.github.paulpope.lingonova.core.dto.responses.Response;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.MINIMAL_CLASS,

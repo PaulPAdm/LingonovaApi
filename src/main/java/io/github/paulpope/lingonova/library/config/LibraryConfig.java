@@ -5,6 +5,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class LibraryConfig {
     public static String getImageDir() {
-        return System.getenv().getOrDefault("IMAGE_DIR", "C:/MyProjects/IdeaProjects/Lingonova/images");
+        return System.getenv().getOrDefault("RESOURCE_DIR", "test_resources/");
     }
 }

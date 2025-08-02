@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.library.entities.factories;
 
-import io.github.paulpope.lingonova.library.dto.requests.LessonCreateRequest;
+import io.github.paulpope.lingonova.editor.dto.requests.LessonCreateRequest;
 import io.github.paulpope.lingonova.library.entities.Exercise;
 import io.github.paulpope.lingonova.library.entities.Lesson;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ public class LessonEntityFactory implements EntityFactory<LessonCreateRequest, L
                 request.getId(),
                 request.getNumber(),
                 request.getTitle(),
-                "lesson_"+request.getNumber()+".png",//TODO Нормальное создание
+                String.format("lesson_icons/lesson_%d.png",request.getNumber() ),//TODO Нормальное создание
                 wordsEntityFactory.fromList(request.getWords()),
                 exerciseEntityFactory.fromList(request.getExercises())
         );

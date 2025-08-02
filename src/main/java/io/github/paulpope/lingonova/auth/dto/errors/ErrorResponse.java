@@ -4,7 +4,7 @@ import lombok.Data;
 import java.time.Instant;
 
 @Data
-public class AuthError {
+public class ErrorResponse {
     private Instant timestamp = Instant.now();
     private final int status;
     private final String error;

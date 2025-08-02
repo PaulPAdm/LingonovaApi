@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.library.entities.factories;
 
-import io.github.paulpope.lingonova.library.dto.requests.Request;
+import io.github.paulpope.lingonova.core.dto.requests.Request;
 
 import java.util.ArrayList;
 import java.util.List;

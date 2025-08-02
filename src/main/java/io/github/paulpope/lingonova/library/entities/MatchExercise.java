@@ -13,8 +13,8 @@ import java.time.LocalDateTime;
 @Table(name = "match_exercises", schema = "library")
 @PrimaryKeyJoinColumn(name = "id")
 public class MatchExercise extends Exercise {
-    public MatchExercise(Long id, Lesson lesson, ExerciseType exerciseType, LocalDateTime createdAt)  {
-        super(id, lesson, exerciseType, createdAt);
+    public MatchExercise(Long id, Lesson lesson)  {
+        super(id, lesson, ExerciseType.MATCH_WORDS, LocalDateTime.now());
     }
 
     protected MatchExercise() {

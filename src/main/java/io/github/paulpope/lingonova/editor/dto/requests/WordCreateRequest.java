@@ -1,8 +1,8 @@
-package io.github.paulpope.lingonova.library.dto.requests;
+package io.github.paulpope.lingonova.editor.dto.requests;
 
 import io.github.paulpope.lingonova.library.Language;
 import io.github.paulpope.lingonova.library.LanguageLevel;
-import io.github.paulpope.lingonova.library.dto.responses.WordResponse;
+import io.github.paulpope.lingonova.core.dto.requests.Request;
 import lombok.*;
 
 import java.util.List;

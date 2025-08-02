@@ -1,9 +1,7 @@
 package io.github.paulpope.lingonova.library.services;
 
-import io.github.paulpope.lingonova.library.dto.requests.LessonCreateRequest;
-import io.github.paulpope.lingonova.library.dto.requests.WordCreateRequest;
+import io.github.paulpope.lingonova.editor.dto.requests.LessonCreateRequest;
 import io.github.paulpope.lingonova.library.entities.Lesson;
-import io.github.paulpope.lingonova.library.entities.Word;
 import io.github.paulpope.lingonova.library.entities.factories.ExerciseEntityFactory;
 import io.github.paulpope.lingonova.library.entities.factories.LessonEntityFactory;
 import io.github.paulpope.lingonova.library.entities.factories.WordsEntityFactory;

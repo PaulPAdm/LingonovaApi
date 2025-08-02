@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.library.dto.factories;
 
-import io.github.paulpope.lingonova.library.dto.responses.Response;
+import io.github.paulpope.lingonova.core.dto.responses.Response;
 
 import java.util.ArrayList;
 import java.util.List;

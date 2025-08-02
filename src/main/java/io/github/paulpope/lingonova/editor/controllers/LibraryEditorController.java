@@ -1,6 +1,8 @@
-package io.github.paulpope.lingonova.library.controllers;
+package io.github.paulpope.lingonova.editor.controllers;
 
-import io.github.paulpope.lingonova.library.dto.requests.LessonCreateRequest;
+import io.github.paulpope.lingonova.editor.dto.requests.LessonCreateRequest;
+import io.github.paulpope.lingonova.editor.dto.requests.WordCreateRequest;
+import io.github.paulpope.lingonova.editor.dto.requests.exerciseCreateRequests.ExerciseCreateRequest;
 import io.github.paulpope.lingonova.library.services.LibraryEditorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,5 +23,15 @@ public class LibraryEditorController {
     @PostMapping("/create/lesson")
     public void createLesson(@RequestBody LessonCreateRequest request) {
         libraryEditorService.createLesson(request);
+    }
+
+    @PostMapping("/create/exercise")
+    public void createExercise(@RequestBody ExerciseCreateRequest request) {
+        //TODO: создать
+    }
+
+    @PostMapping("/create/word")
+    public void createWord(@RequestBody WordCreateRequest request) {
+        //TODO: создать
     }
 }

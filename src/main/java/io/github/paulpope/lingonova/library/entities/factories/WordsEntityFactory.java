@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.library.entities.factories;
 
-import io.github.paulpope.lingonova.library.dto.requests.WordCreateRequest;
+import io.github.paulpope.lingonova.editor.dto.requests.WordCreateRequest;
 import io.github.paulpope.lingonova.library.entities.Word;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +14,7 @@ public class WordsEntityFactory implements EntityFactory<WordCreateRequest, Word
                 request.getId(),
                 request.getWord(),
                 request.getContext(),
+                String.format("words_images/word_%d.png",request.getId()),
                 request.getLanguageLevel(),
                 request.getDifficultyScore(),
                 request.getLanguage(),

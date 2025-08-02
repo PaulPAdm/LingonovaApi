@@ -23,8 +23,8 @@ public class Lesson  {
     @Column(name = "title")
     private String title;
 
-    @Column(name = "image_name")
-    private String imageName;
+    @Column(name = "icon_path")
+    private String iconPath;
 
     @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(

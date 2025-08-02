@@ -1,6 +1,7 @@
-package io.github.paulpope.lingonova.library.dto.requests;
+package io.github.paulpope.lingonova.editor.dto.requests;
 
-import io.github.paulpope.lingonova.library.dto.requests.exerciseCreateRequests.ExerciseCreateRequest;
+import io.github.paulpope.lingonova.core.dto.requests.Request;
+import io.github.paulpope.lingonova.editor.dto.requests.exerciseCreateRequests.ExerciseCreateRequest;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

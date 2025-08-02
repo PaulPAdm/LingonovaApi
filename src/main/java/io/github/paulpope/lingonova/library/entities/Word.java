@@ -25,18 +25,21 @@ public class Word {
     @Column(name = "word", nullable = false, length = Integer.MAX_VALUE)
     private String word;
 
+    @Column(name = "image_path")
+    private String imagePath;
+
     @Column(name = "context", length = Integer.MAX_VALUE)
     private String context;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "language_level", nullable = false) //TODO Когда буду использовать миграции сделать не нулабле
+    @Column(name = "language_level", nullable = false)
     private LanguageLevel languageLevel;
 
     @Column(name = "difficulty_score")
     private Float difficultyScore;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "language", nullable = false) //TODO Когда буду использовать миграции сделать не нулабле
+    @Column(name = "language", nullable = false)
     private Language language;
 
     @OneToMany(cascade =  CascadeType.ALL, orphanRemoval = true)
