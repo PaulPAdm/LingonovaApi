@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+
 //TODO: По аналогии с остальными
 @Service
 public class InformationService {
@@ -24,12 +25,12 @@ public class InformationService {
     }
 
     public List<FactResponse> getRandomFacts(Language language) {
-       var facts = factsRepository.find5RandomFactsByLanguage(language.name());
+        var facts = factsRepository.find5RandomFactsByLanguage(language.name());
 
-       List<FactResponse> stringFacts = new ArrayList<>();
-       for (var fact : facts) {
-           stringFacts.add(new FactResponse(fact.getFact()));
-       }
-       return stringFacts;
+        List<FactResponse> stringFacts = new ArrayList<>();
+        for (var fact : facts) {
+            stringFacts.add(new FactResponse(fact.getFact()));
+        }
+        return stringFacts;
     }
 }

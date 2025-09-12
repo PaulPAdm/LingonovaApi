@@ -1,10 +1,6 @@
 package io.github.paulpope.lingonova.auth.dto.responses;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
 
-@Data
-@AllArgsConstructor
-public class LoginResponse {
-    private String token;
-}
+public record LoginResponse(
+        String token
+) { }

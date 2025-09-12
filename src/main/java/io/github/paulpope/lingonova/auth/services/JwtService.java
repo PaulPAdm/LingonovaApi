@@ -1,5 +1,6 @@
 package io.github.paulpope.lingonova.auth.services;
 
+import io.github.paulpope.lingonova.auth.Role;
 import io.github.paulpope.lingonova.auth.entities.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -18,16 +19,21 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(UserDetails userDetails, Role role) {
         Map<String, Object> claims = new HashMap<>();
         if (userDetails instanceof User customUserDetails) {
-            //claims.put("age", customUserDetails.getAge());
+            claims.put("role", role);
         }
         return generateToken(claims, userDetails);
     }
 
     public String extractUserEmail(String token) {
         return extractClaim(token, Claims::getSubject);
+    }
+
+    public Role extractRole(String token) {
+        var claims = extractAllClaims(token);
+        return (Role) claims.get("role");
     }
 
     public Boolean isTokenValid(String token, UserDetails userDetails) {

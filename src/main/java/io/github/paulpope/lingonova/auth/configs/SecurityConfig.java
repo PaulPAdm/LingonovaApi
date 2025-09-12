@@ -32,7 +32,6 @@ public class SecurityConfig {
     public SecurityConfig (JwtFilter jwtFilter, UsersService usersService) {
         this.jwtFilter = jwtFilter;
         this.usersService = usersService;
-
     }
 
     @Bean
@@ -50,6 +49,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(request -> request
                         .requestMatchers("/api/auth/**", "/error", "/api/facts/**", "/api/editor/**").permitAll()
+                        .requestMatchers("/api/editor/**").hasAnyRole("CREATOR", "ADMIN")
                         .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(STATELESS))
                 .authenticationProvider(authenticationProvider())
@@ -71,8 +71,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
-            throws Exception {
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 }

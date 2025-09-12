@@ -1,11 +1,9 @@
-package io.github.paulpope.lingonova.library.dto.factories;
-
-import io.github.paulpope.lingonova.core.dto.responses.Response;
+package io.github.paulpope.lingonova.core.dto.responses;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public interface ResponseFactory<R extends Response, E > {
+public interface ResponseMapper<R extends Response, E > {
      R from(E exercise);
 
      default List<R> fromList(List<E> entities){

@@ -1,17 +1,18 @@
-package io.github.paulpope.lingonova.library.dto.factories;
+package io.github.paulpope.lingonova.library.dto.mappers.responses;
 
+import io.github.paulpope.lingonova.core.dto.responses.ResponseMapper;
 import io.github.paulpope.lingonova.library.dto.responses.LessonResponse;
 import io.github.paulpope.lingonova.library.entities.Lesson;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LessonResponseFactory implements ResponseFactory<LessonResponse, Lesson> {
-    private final ExerciseResponseFactory responseFactory;
+public class LessonResponseMapper implements ResponseMapper<LessonResponse, Lesson> {
+    private final ExerciseResponseMapper exerciseResponseMapper;
 
     @Autowired
-    public LessonResponseFactory (ExerciseResponseFactory responseFactory){
-        this.responseFactory = responseFactory;
+    public LessonResponseMapper(ExerciseResponseMapper exerciseResponseMapper) {
+        this.exerciseResponseMapper = exerciseResponseMapper;
     }
 
     @Override
@@ -20,7 +21,7 @@ public class LessonResponseFactory implements ResponseFactory<LessonResponse, Le
                 lesson.getNumber(),
                 lesson.getTitle(),
                 lesson.getIconPath(),
-                responseFactory.fromList(lesson.getExercises())
+                exerciseResponseMapper.fromList(lesson.getExercises())
         );
     }
 }

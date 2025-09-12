@@ -3,8 +3,6 @@ package io.github.paulpope.lingonova.library.entities;
 import io.github.paulpope.lingonova.library.ExerciseType;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.JdbcType;
-import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 
 import java.time.LocalDateTime;
 
@@ -14,7 +12,7 @@ import java.time.LocalDateTime;
 @Table(name = "exercises", schema = "library")
 @Inheritance(strategy = InheritanceType.JOINED)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
-@NoArgsConstructor (access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class Exercise {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

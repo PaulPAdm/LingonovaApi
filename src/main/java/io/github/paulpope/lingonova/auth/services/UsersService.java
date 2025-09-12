@@ -1,5 +1,6 @@
 package io.github.paulpope.lingonova.auth.services;
 
+import io.github.paulpope.lingonova.auth.Role;
 import io.github.paulpope.lingonova.auth.entities.UnverifiedUser;
 import io.github.paulpope.lingonova.auth.entities.User;
 import io.github.paulpope.lingonova.auth.exceptions.RegistrationConflictException;
@@ -50,7 +51,7 @@ public class UsersService {
 
     public User createVerifiedUser(UnverifiedUser unverifiedUser) {
         if (verifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
-            throw new RegistrationConflictException("Пользователь с таким email уже верифицирован");
+            throw new RegistrationConflictException("Пользователь с таким email уже зарегистрирован");
         }
 
         if (!unverifiedUsersRepository.existsByEmail(unverifiedUser.getEmail())) {
@@ -60,8 +61,18 @@ public class UsersService {
         var user = User.builder()
                 .email(unverifiedUser.getEmail())
                 .passwordHash(unverifiedUser.getPasswordHash())
+                .role(Role.USER)
                 .build();
 
+        return verifiedUsersRepository.save(user);
+    }
+
+    public User createAdministrator(User user) {
+        if (verifiedUsersRepository.existsByEmail(user.getEmail())) {
+            throw new RegistrationConflictException("Пользователь с таким email уже зарегистрирован");
+        }
+
+        user.setRole(Role.ADMIN);
         return verifiedUsersRepository.save(user);
     }
 

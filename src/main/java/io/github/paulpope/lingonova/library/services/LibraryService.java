@@ -1,7 +1,7 @@
 package io.github.paulpope.lingonova.library.services;
 
 import io.github.paulpope.lingonova.library.config.LibraryConfig;
-import io.github.paulpope.lingonova.library.dto.factories.LessonResponseFactory;
+import io.github.paulpope.lingonova.library.dto.mappers.responses.LessonResponseMapper;
 import io.github.paulpope.lingonova.library.dto.responses.LessonResponse;
 import io.github.paulpope.lingonova.library.entities.Lesson;
 import io.github.paulpope.lingonova.library.repositories.LessonsRepository;
@@ -20,22 +20,22 @@ import java.util.List;
 @Service
 public class LibraryService {
     private final LessonsRepository lessonsRepository;
-    private final LessonResponseFactory responseFactory;
+    private final LessonResponseMapper responseFactory;
 
     @Autowired
-    public LibraryService( LessonsRepository lessonsRepository, LessonResponseFactory lessonResponseFactory) {
+    public LibraryService(LessonsRepository lessonsRepository, LessonResponseMapper lessonResponseFactory) {
         this.lessonsRepository = lessonsRepository;
         this.responseFactory = lessonResponseFactory;
     }
 
     public List<LessonResponse> getAllLessons() {
-       List<LessonResponse> lessonResponses = new ArrayList<>();
+        List<LessonResponse> lessonResponses = new ArrayList<>();
 
-       for (Lesson lesson : lessonsRepository.findAll()) {
-           var response = responseFactory.from( lesson);
-           lessonResponses.add(response);
-       }
-       return lessonResponses;
+        for (Lesson lesson : lessonsRepository.findAll()) {
+            var response = responseFactory.from(lesson);
+            lessonResponses.add(response);
+        }
+        return lessonResponses;
     }
 
     public LessonResponse findLessonByNumber(int lessonNumber) {
@@ -43,7 +43,7 @@ public class LibraryService {
     }
 
     public ResponseEntity<byte[]> getLessonImage(String imageName) {
-        Path imagePath = Paths.get(LibraryConfig.getImageDir(), imageName); // ← путь внутри контейнера
+        Path imagePath = Paths.get(LibraryConfig.getImageDir(), imageName);
 
         if (!Files.exists(imagePath)) {
             return ResponseEntity.notFound().build();
@@ -55,7 +55,7 @@ public class LibraryService {
             return ResponseEntity.ok()
                     .contentType(MediaType.parseMediaType(contentType))
                     .body(bytes);
-        }catch (IOException e) {
+        } catch (IOException e) {
             return ResponseEntity.notFound().build();
         }
     }

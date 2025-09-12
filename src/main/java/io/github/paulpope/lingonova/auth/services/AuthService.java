@@ -1,5 +1,6 @@
 package io.github.paulpope.lingonova.auth.services;
 
+import io.github.paulpope.lingonova.auth.Role;
 import io.github.paulpope.lingonova.auth.dto.requests.*;
 import io.github.paulpope.lingonova.auth.dto.responses.*;
 import io.github.paulpope.lingonova.auth.entities.UnverifiedUser;
@@ -37,32 +38,32 @@ public class AuthService {
     }
 
     public RegisterResponse register(@NonNull RegisterRequest request) {
-        if (usersService.isUserVerified(request.getEmail())) {
+        if (usersService.isUserVerified(request.email())) {
             throw new RegistrationConflictException("Email already in use");
         }
 
         var unverifiedUser = UnverifiedUser
                 .builder()
-                .email(request.getEmail())
-                .passwordHash(passwordEncoder.encode(request.getPassword()))
+                .email(request.email())
+                .passwordHash(passwordEncoder.encode(request.password()))
                 .createdAt(LocalDateTime.now())
                 .verificationCode(generateVerificationCode())
                 .build();
 
-        if (usersService.isUserInVerifyingProcess(request.getEmail())) {
+        if (usersService.isUserInVerifyingProcess(request.email())) {
             usersService.updateUnverifiedUser(unverifiedUser);
         } else {
             usersService.createUnverifiedUser(unverifiedUser);
         }
 
-        sendVerificationCode(request.getEmail());
+        sendVerificationCode(request.email());
         return new RegisterResponse("User registered successfully");
     }
 
     public VerifyResponse verifyAccount(VerifyRequest request) {
-        UnverifiedUser unverifiedUser = usersService.getUnverifiedUserByEmail(request.getEmail());
+        UnverifiedUser unverifiedUser = usersService.getUnverifiedUserByEmail(request.email());
 
-        if (!unverifiedUser.getVerificationCode().equals(request.getVerifyCode())) {
+        if (!unverifiedUser.getVerificationCode().equals(request.verifyCode())) {
             throw new EmailVerificationCodeInvalidException("Invalid code");
         }
 
@@ -80,20 +81,24 @@ public class AuthService {
             usersService.updateUnverifiedUser(unverifiedUser);
         }
         mailService.sendVerificationMail(unverifiedUser.getEmail(), unverifiedUser.getVerificationCode());
-        return new SendVerifyMailResponse(email,"Code send successfully");
+        return new SendVerifyMailResponse(email, "Code send successfully");
     }
 
     public LoginResponse login(LoginRequest request) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-                request.getEmail(),
-                request.getPassword()
-        )
-
+                        request.email(),
+                        request.password()
+                )
         );
 
-        var user = usersService.userDetailsService().loadUserByUsername(request.getEmail());
+        var user = usersService.userDetailsService().loadUserByUsername(request.email());
+        var role = switch (request.appType()) {
+            case USER_APP -> Role.USER;
+            case CREATOR_APP -> Role.CREATOR;
+            case ADMIN_APP -> Role.ADMIN;
+        };
 
-        var jwt = jwtService.generateToken(user);
+        var jwt = jwtService.generateToken(user, role);
         return new LoginResponse(jwt);
     }
 

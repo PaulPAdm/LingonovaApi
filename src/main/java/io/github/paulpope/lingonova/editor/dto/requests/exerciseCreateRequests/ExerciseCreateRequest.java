@@ -8,4 +8,5 @@ import io.github.paulpope.lingonova.core.dto.requests.Request;
         include = JsonTypeInfo.As.PROPERTY,
         property = "type"
 )
-public interface ExerciseCreateRequest extends Request { }
+public interface ExerciseCreateRequest extends Request {
+}

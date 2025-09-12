@@ -6,10 +6,10 @@ import lombok.Data;
 
 import java.util.List;
 
-@Data
-@AllArgsConstructor
-public class WordResponse implements Response {
-    private String word;
-    private String context;
-    private List<String> translations;
+
+public record WordResponse(
+        String word,
+        String context,
+        List<String> translations
+) implements Response {
 }

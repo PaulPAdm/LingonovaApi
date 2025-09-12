@@ -1,17 +1,15 @@
-package io.github.paulpope.lingonova.library.dto.factories;
+package io.github.paulpope.lingonova.library.dto.mappers.responses;
 
+import io.github.paulpope.lingonova.core.dto.responses.ResponseMapper;
 import io.github.paulpope.lingonova.library.dto.responses.WordResponse;
 import io.github.paulpope.lingonova.library.entities.Word;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Component
-public class WordResponseFactory implements ResponseFactory<WordResponse, Word>{
+public class WordResponseMapper implements ResponseMapper<WordResponse, Word> {
 
     @Override
-    public  WordResponse from(Word word) {
+    public WordResponse from(Word word) {
         return new WordResponse(
                 word.getWord(),
                 word.getContext(),

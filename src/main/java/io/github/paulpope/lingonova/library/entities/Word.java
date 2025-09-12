@@ -42,7 +42,7 @@ public class Word {
     @Column(name = "language", nullable = false)
     private Language language;
 
-    @OneToMany(cascade =  CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinTable(
             name = "translations",
             schema = "library",

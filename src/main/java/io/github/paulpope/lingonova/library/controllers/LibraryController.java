@@ -32,6 +32,7 @@ public class LibraryController {
     public LessonResponse findLessonByLessonNumber(@PathVariable int lessonNumber) {
         return libraryService.findLessonByNumber(lessonNumber);
     }
+
     @GetMapping("/lesson/image/{imageName}")
     public ResponseEntity<byte[]> findLessonByImageName(@PathVariable String imageName) {
         return libraryService.getLessonImage(imageName);

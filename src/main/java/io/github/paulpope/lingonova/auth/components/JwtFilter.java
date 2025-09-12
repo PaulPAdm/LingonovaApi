@@ -1,6 +1,7 @@
 package io.github.paulpope.lingonova.auth.components;
 
-
+import io.github.paulpope.lingonova.auth.Role;
+import io.github.paulpope.lingonova.auth.entities.User;
 import io.github.paulpope.lingonova.auth.exceptions.InvalidTokenException;
 import io.github.paulpope.lingonova.auth.services.JwtService;
 import io.github.paulpope.lingonova.auth.services.UsersService;
@@ -15,6 +16,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -25,6 +27,7 @@ import java.io.IOException;
 public class JwtFilter extends OncePerRequestFilter {
     public static final String BEARER_PREFIX = "Bearer ";
     public static final String HEADER_NAME = "Authorization";
+
     private final JwtService jwtService;
     private final UsersService usersService;
 
@@ -32,7 +35,7 @@ public class JwtFilter extends OncePerRequestFilter {
     public JwtFilter(JwtService jwtService, UsersService usersService) {
         this.jwtService = jwtService;
         this.usersService = usersService;
-    }//TODO Сделать роли пользователей
+    }
 
     @Override
     protected void doFilterInternal(
@@ -41,41 +44,54 @@ public class JwtFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
 
-        // Получаем токен из заголовка
-        var authHeader = request.getHeader(HEADER_NAME);
-        if (StringUtils.isEmpty(authHeader) || !StringUtils.startsWith(authHeader, BEARER_PREFIX)) {
+        if (SecurityContextHolder.getContext().getAuthentication() != null) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // Обрезаем префикс и получаем имя пользователя из токена
-        var jwt = authHeader.substring(BEARER_PREFIX.length());
-        var userEmail = jwtService.extractUserEmail(jwt);
+        String authHeader = request.getHeader(HEADER_NAME);
+        if (StringUtils.isBlank(authHeader) || !authHeader.startsWith(BEARER_PREFIX)) {
+            throw new InvalidTokenException("Missing or invalid Authorization header");
+        }
 
-        if (StringUtils.isNotEmpty(userEmail) && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = usersService
-                    .userDetailsService()
-                    .loadUserByUsername(userEmail);
+        String jwt = authHeader.substring(BEARER_PREFIX.length());
 
-            // Если токен валиден, то аутентифицируем пользователя
-            if (jwtService.isTokenValid(jwt, userDetails)) {
-                SecurityContext context = SecurityContextHolder.createEmptyContext();
+        String userEmail = jwtService.extractUserEmail(jwt);
+        if (StringUtils.isBlank(userEmail)) {
+            throw new InvalidTokenException("Invalid token: missing subject/email");
+        }
 
-                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+        Role role = jwtService.extractRole(jwt);
+
+        UserDetails userDetails;
+        Role userRoleDb;
+        try {
+            userDetails = usersService.userDetailsService().loadUserByUsername(userEmail);
+            userRoleDb = ((User)userDetails).getRole();
+        } catch (UsernameNotFoundException ex) {
+            throw new InvalidTokenException("User not found for token subject: " + userEmail);
+        }
+
+        if (!jwtService.isTokenValid(jwt, userDetails)) {
+            throw new InvalidTokenException("Invalid token");
+        }
+
+        if (!(role.compareTo(userRoleDb) <= 0)){
+            throw new InvalidTokenException("Invalid role");
+        }
+
+        UsernamePasswordAuthenticationToken authToken =
+                new UsernamePasswordAuthenticationToken(
                         userDetails,
                         null,
                         userDetails.getAuthorities()
                 );
+        authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                context.setAuthentication(authToken);
-                SecurityContextHolder.setContext(context);
-            }
-            else {
-                SecurityContextHolder.clearContext();
-                throw new InvalidTokenException("Invalid token");
-            }
-        }
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authToken);
+        SecurityContextHolder.setContext(context);
+
         filterChain.doFilter(request, response);
     }
 }

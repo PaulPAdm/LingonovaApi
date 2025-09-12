@@ -31,7 +31,7 @@ public class AuthController {
 
     @PostMapping("/verify")
     public VerifyResponse verify(@RequestBody VerifyRequest request) {
-       return authService.verifyAccount(request);
+        return authService.verifyAccount(request);
     }
 
     @PostMapping("/send-verification-code")
