@@ -10,6 +10,7 @@ public record LessonCreateRequest(
         int number,
         String title,
         List<WordCreateRequest> words,
-        List<ExerciseCreateRequest> exercises //TODO Сделать редактирование картинок
+        List<ExerciseCreateRequest> exercises, //TODO Сделать редактирование картинок
+        Long courseId
 ) implements Request {
 }

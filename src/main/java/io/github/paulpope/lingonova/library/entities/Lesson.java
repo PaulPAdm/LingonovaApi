@@ -37,4 +37,8 @@ public class Lesson {
 
     @OneToMany(mappedBy = "lesson", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Exercise> exercises = new ArrayList<>();
+
+    @JoinColumn(name = "course_id")
+    @ManyToOne(cascade = CascadeType.ALL)
+    private Course course;
 }

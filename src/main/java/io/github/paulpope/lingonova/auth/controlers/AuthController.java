@@ -26,17 +26,17 @@ public class AuthController {
 
     @PostMapping("/register")
     public RegisterResponse register(@RequestBody RegisterRequest request) {
-        return authService.register(request);
+        return authService.signUp(request);
     }
 
-    @PostMapping("/verify")
+    @PostMapping("/verification/verify")
     public VerifyResponse verify(@RequestBody VerifyRequest request) {
-        return authService.verifyAccount(request);
+        return authService.verify(request);
     }
 
-    @PostMapping("/send-verification-code")
-    public SendVerifyMailResponse sendVerifyCode(@RequestParam String email) {
-        return authService.sendVerificationCode(email);
+    @PostMapping("/verification/resend-code")
+    public SendVerifyMailResponse resendVerifyCode(@RequestParam String email) {
+        return authService.resendVerificationCode(email);
     }
 
     @PostMapping("/login")

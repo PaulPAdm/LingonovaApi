@@ -6,7 +6,7 @@ import io.github.paulpope.lingonova.editor.dto.requests.exerciseCreateRequests.E
 import io.github.paulpope.lingonova.editor.dto.mappers.entities.ExerciseEntityMapper;
 import io.github.paulpope.lingonova.editor.dto.mappers.entities.LessonEntityMapper;
 import io.github.paulpope.lingonova.editor.dto.mappers.entities.WordsEntityMapper;
-import io.github.paulpope.lingonova.library.repositories.ExerciseRepository;
+import io.github.paulpope.lingonova.library.repositories.ExercisesRepository;
 import io.github.paulpope.lingonova.library.repositories.LessonsRepository;
 import io.github.paulpope.lingonova.library.repositories.WordsRepository;
 import org.springframework.stereotype.Service;
@@ -16,7 +16,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class LibraryEditorService {
     private final LessonsRepository lessonsRepository;
     private final WordsRepository wordsRepository;
-    private final ExerciseRepository exerciseRepository;
+    private final ExercisesRepository exercisesRepository;
     private final WordsEntityMapper wordsEntityFactory;
     private final ExerciseEntityMapper exerciseEntityMapper;
     private final LessonEntityMapper lessonEntityFactory;
@@ -24,7 +24,7 @@ public class LibraryEditorService {
     public LibraryEditorService(
             LessonsRepository lessonsRepository,
             WordsRepository wordsRepository,
-            ExerciseRepository exerciseRepository,
+            ExercisesRepository exercisesRepository,
             LessonEntityMapper lessonEntityFactory,
             WordsEntityMapper wordsEntityFactory,
             ExerciseEntityMapper exerciseEntityMapper) {
@@ -33,7 +33,7 @@ public class LibraryEditorService {
         this.wordsEntityFactory = wordsEntityFactory;
         this.exerciseEntityMapper = exerciseEntityMapper;
         this.wordsRepository = wordsRepository;
-        this.exerciseRepository = exerciseRepository;
+        this.exercisesRepository = exercisesRepository;
     }
 
     public void createWord(WordCreateRequest wordCreateRequest, MultipartFile image) {
@@ -43,7 +43,7 @@ public class LibraryEditorService {
 
     public void createExercise(ExerciseCreateRequest exerciseCreateRequest) {
         var exercise = exerciseEntityMapper.from(exerciseCreateRequest);
-        exerciseRepository.save(exercise);
+        exercisesRepository.save(exercise);
     }
 
     public void createLesson(LessonCreateRequest lessonCreateRequest) {

@@ -1,5 +1,6 @@
-package io.github.paulpope.lingonova.auth.services;
+package io.github.paulpope.lingonova.core.services;
 
+import io.github.paulpope.lingonova.auth.entities.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -14,9 +15,9 @@ public class MailService {
         this.mailSender = mailSender;
     }
 
-    public void sendVerificationMail(String toEmail, String code) {
+    public void sendVerificationMail(User user, String code) {
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(toEmail);
+        message.setTo(user.getEmail());
         message.setSubject("Подтверждение регистрации");
         message.setText("Ваш код подтверждения: " + code);
         message.setFrom("temulangapp@gmail.com");

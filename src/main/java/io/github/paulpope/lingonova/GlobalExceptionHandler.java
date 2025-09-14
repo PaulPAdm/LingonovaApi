@@ -1,9 +1,9 @@
 package io.github.paulpope.lingonova;
 
 import io.github.paulpope.lingonova.auth.dto.errors.ErrorResponse;
-import io.github.paulpope.lingonova.auth.exceptions.EmailVerificationCodeInvalidException;
-import io.github.paulpope.lingonova.auth.exceptions.InvalidTokenException;
-import io.github.paulpope.lingonova.auth.exceptions.RegistrationConflictException;
+import io.github.paulpope.lingonova.auth.exceptions.VerificationException;
+import io.github.paulpope.lingonova.auth.exceptions.TokenException;
+import io.github.paulpope.lingonova.auth.exceptions.RegistrationException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,8 +15,8 @@ import java.time.Instant;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(InvalidTokenException.class)
-    public ResponseEntity<ErrorResponse> handleAuthException(InvalidTokenException e, HttpServletRequest request) {
+    @ExceptionHandler(TokenException.class)
+    public ResponseEntity<ErrorResponse> handleAuthException(TokenException e, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
                 new ErrorResponse(
                         Instant.now(),
@@ -28,8 +28,8 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(RegistrationConflictException.class)
-    public ResponseEntity<ErrorResponse> handleRegistrationConflictException(RegistrationConflictException e, HttpServletRequest request) {
+    @ExceptionHandler(RegistrationException.class)
+    public ResponseEntity<ErrorResponse> handleRegistrationConflictException(RegistrationException e, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
                 new ErrorResponse(
                         Instant.now(),
@@ -41,8 +41,8 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(EmailVerificationCodeInvalidException.class)
-    public ResponseEntity<ErrorResponse> handleEmailVerificationCodeInvalidException(EmailVerificationCodeInvalidException e, HttpServletRequest request) {
+    @ExceptionHandler(VerificationException.class)
+    public ResponseEntity<ErrorResponse> handleEmailVerificationCodeInvalidException(VerificationException e, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
                 new ErrorResponse(
                         Instant.now(),

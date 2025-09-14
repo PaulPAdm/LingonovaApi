@@ -1,10 +1,12 @@
-package io.github.paulpope.lingonova.auth.configs;
+package io.github.paulpope.lingonova.core.configs;
 
 import io.github.paulpope.lingonova.auth.components.JwtFilter;
+import io.github.paulpope.lingonova.auth.providers.JwtAuthenticationProvider;
 import io.github.paulpope.lingonova.auth.services.UsersService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -25,19 +27,14 @@ import static org.springframework.security.config.http.SessionCreationPolicy.STA
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-    private final JwtFilter jwtFilter;
-    private final UsersService usersService;
-
-    @Autowired
-    public SecurityConfig (JwtFilter jwtFilter, UsersService usersService) {
-        this.jwtFilter = jwtFilter;
-        this.usersService = usersService;
-    }
-
     @Bean
-    public SecurityFilterChain securityFilterChain (HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            JwtAuthenticationProvider jwtAuthenticationProvider,
+            JwtFilter jwtFilter,
+            UsersService usersService
+    ) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
-                // Своего рода отключение CORS (разрешение запросов со всех доменов)
                 .cors(cors -> cors.configurationSource(request -> {
                     var corsConfiguration = new CorsConfiguration();
                     corsConfiguration.setAllowedOriginPatterns(List.of("*"));
@@ -48,11 +45,12 @@ public class SecurityConfig {
                 }))
 
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/api/auth/**", "/error", "/api/facts/**", "/api/editor/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/error", "/api/facts/**").permitAll()
                         .requestMatchers("/api/editor/**").hasAnyRole("CREATOR", "ADMIN")
                         .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(STATELESS))
-                .authenticationProvider(authenticationProvider())
+                .authenticationProvider(jwtAuthenticationProvider)
+                .authenticationProvider(authenticationProvider(usersService))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
@@ -63,7 +61,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationProvider authenticationProvider() {
+    public AuthenticationProvider authenticationProvider(UsersService usersService) {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
         authProvider.setUserDetailsService(usersService.userDetailsService());
         authProvider.setPasswordEncoder(passwordEncoder());
