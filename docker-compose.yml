@@ -7,13 +7,15 @@ services:
     ports:
       - "8080:8080"         # Пробрасываем порт 8080 наружу
     volumes:
-      - /home/pavel_papou/app/images:/app/images
+      - /home/pavel_papou/app/media:/app/media
     environment:
       SPRING_PROFILES_ACTIVE: "prod"  # Активируем профиль prod в Spring Boot
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/lingonova
       SPRING_DATASOURCE_USERNAME: api_user
       SPRING_DATASOURCE_PASSWORD: 48562309
-      IMAGE_DIR: /app/images
+      MEDIA_RESOURCE_DIR: media_resources
+      IMAGES_DIR: images
+      VIDEOS_DIR: videos
     depends_on:
       - postgres-db         # Ждём, пока запустится база данных
 

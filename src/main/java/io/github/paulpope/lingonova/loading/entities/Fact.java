@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.loading.entities;
 
-import io.github.paulpope.lingonova.library.Language;
+import io.github.paulpope.lingonova.learningcontent.Language;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;

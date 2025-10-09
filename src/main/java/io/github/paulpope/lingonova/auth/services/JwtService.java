@@ -20,7 +20,7 @@ public class JwtService {
 
     public String generateToken(UserDetails userDetails, Role role) {
         Map<String, Object> claims = new HashMap<>();
-        if (userDetails instanceof User customUserDetails) {
+        if (userDetails instanceof User) {
             claims.put("role", role);
         }
         return generateToken(claims, userDetails);

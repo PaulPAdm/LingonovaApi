@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.auth.components;
 
-import io.github.paulpope.lingonova.auth.tokens.JwtPreAuthenticationToken;
+import io.github.paulpope.lingonova.auth.providers.tokens.JwtPreAuthenticationToken;
 import io.micrometer.common.lang.NonNull;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -39,8 +39,15 @@ public class JwtFilter extends OncePerRequestFilter {
             return;
         }
 
+        if (request.getHeader(HEADER_NAME) == null) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String authHeader = request.getHeader(HEADER_NAME);
         String token = authHeader.substring(BEARER_PREFIX.length());
+
+
 
         JwtPreAuthenticationToken preAuth = new JwtPreAuthenticationToken(token);
         Authentication auth = authenticationManager.authenticate(preAuth);

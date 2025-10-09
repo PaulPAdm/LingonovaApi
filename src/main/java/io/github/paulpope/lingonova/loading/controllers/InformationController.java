@@ -1,8 +1,7 @@
 package io.github.paulpope.lingonova.loading.controllers;
 
-import io.github.paulpope.lingonova.library.Language;
+import io.github.paulpope.lingonova.learningcontent.Language;
 import io.github.paulpope.lingonova.loading.dto.responses.FactResponse;
-import io.github.paulpope.lingonova.loading.entities.Fact;
 import io.github.paulpope.lingonova.loading.services.InformationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

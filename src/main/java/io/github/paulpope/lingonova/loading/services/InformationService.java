@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.loading.services;
 
-import io.github.paulpope.lingonova.library.Language;
+import io.github.paulpope.lingonova.learningcontent.Language;
 import io.github.paulpope.lingonova.loading.dto.responses.FactResponse;
 import io.github.paulpope.lingonova.loading.repositories.FactsRepository;
 import org.springframework.beans.factory.annotation.Autowired;

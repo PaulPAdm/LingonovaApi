@@ -4,4 +4,5 @@ public enum Role {
     USER,
     CREATOR,
     ADMIN,
+    SUPER_ADMIN,
 }

@@ -1,12 +1,12 @@
 package io.github.paulpope.lingonova.core.configs;
 
+import io.github.paulpope.lingonova.auth.components.Base64HmacHasher;
 import io.github.paulpope.lingonova.auth.components.JwtFilter;
 import io.github.paulpope.lingonova.auth.providers.JwtAuthenticationProvider;
-import io.github.paulpope.lingonova.auth.services.UsersService;
-import org.springframework.beans.factory.annotation.Autowired;
+import io.github.paulpope.lingonova.auth.repositories.UsersRepository;
+import io.github.paulpope.lingonova.auth.components.CodeHasher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -14,6 +14,8 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -30,10 +32,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
+            AuthenticationProvider authenticationProvider,
             JwtAuthenticationProvider jwtAuthenticationProvider,
-            JwtFilter jwtFilter,
-            UsersService usersService
-    ) throws Exception {
+            JwtFilter jwtFilter) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(request -> {
                     var corsConfiguration = new CorsConfiguration();
@@ -45,12 +46,13 @@ public class SecurityConfig {
                 }))
 
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/api/auth/**", "/error", "/api/facts/**").permitAll()
-                        .requestMatchers("/api/editor/**").hasAnyRole("CREATOR", "ADMIN")
+                        .requestMatchers("/api/auth/**","/api/facts/**", "/error","/v3/**","/swagger-ui/**" ).permitAll()
+                        .requestMatchers("/api/editor/**").hasAnyRole("CREATOR", "ADMIN", "SUPER_ADMIN")
+                        .requestMatchers("/api/admin-app/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(STATELESS))
                 .authenticationProvider(jwtAuthenticationProvider)
-                .authenticationProvider(authenticationProvider(usersService))
+                .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
@@ -61,11 +63,21 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationProvider authenticationProvider(UsersService usersService) {
+    public AuthenticationProvider authenticationProvider(UserDetailsService userDetailsService) {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-        authProvider.setUserDetailsService(usersService.userDetailsService());
+        authProvider.setUserDetailsService(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService(UsersRepository usersRepository) {
+        return email -> usersRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("email not found"));
+    }
+
+    @Bean
+    public CodeHasher codeHasher(){
+        return new Base64HmacHasher("Secret");
     }
 
     @Bean
