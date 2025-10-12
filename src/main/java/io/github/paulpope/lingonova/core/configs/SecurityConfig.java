@@ -2,13 +2,16 @@ package io.github.paulpope.lingonova.core.configs;
 
 import io.github.paulpope.lingonova.auth.components.Base64HmacHasher;
 import io.github.paulpope.lingonova.auth.components.JwtFilter;
-import io.github.paulpope.lingonova.auth.providers.JwtAuthenticationProvider;
+import io.github.paulpope.lingonova.auth.providers.JwtPreAuthenticationProvider;
 import io.github.paulpope.lingonova.auth.repositories.UsersRepository;
 import io.github.paulpope.lingonova.auth.components.CodeHasher;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -33,7 +36,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             AuthenticationProvider authenticationProvider,
-            JwtAuthenticationProvider jwtAuthenticationProvider,
+            JwtPreAuthenticationProvider jwtPreAuthenticationProvider,
             JwtFilter jwtFilter) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(cors -> cors.configurationSource(request -> {
@@ -46,13 +49,11 @@ public class SecurityConfig {
                 }))
 
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/api/auth/**","/api/facts/**", "/error","/v3/**","/swagger-ui/**" ).permitAll()
+                        .requestMatchers("/api/auth/**", "/api/facts/**", "/error", "/v3/**", "/swagger-ui/**").permitAll()
                         .requestMatchers("/api/editor/**").hasAnyRole("CREATOR", "ADMIN", "SUPER_ADMIN")
                         .requestMatchers("/api/admin-app/**").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(STATELESS))
-                .authenticationProvider(jwtAuthenticationProvider)
-                .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
@@ -76,12 +77,17 @@ public class SecurityConfig {
     }
 
     @Bean
-    public CodeHasher codeHasher(){
+    public CodeHasher codeHasher() {
         return new Base64HmacHasher("Secret");
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
-        return config.getAuthenticationManager();
+    public AuthenticationManager authenticationManager(List<AuthenticationProvider> providers) {
+        return new ProviderManager(providers);
+    }
+
+    @Bean
+    public JwtFilter jwtFilter(AuthenticationManager jwtAm) {
+        return new JwtFilter(jwtAm);
     }
 }

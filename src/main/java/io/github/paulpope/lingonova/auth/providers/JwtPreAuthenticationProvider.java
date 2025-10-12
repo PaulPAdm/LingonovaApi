@@ -21,7 +21,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class JwtAuthenticationProvider implements AuthenticationProvider {
+public class JwtPreAuthenticationProvider implements AuthenticationProvider {
     private final JwtService jwtService;
     private final UsersRepository usersRepository;
 

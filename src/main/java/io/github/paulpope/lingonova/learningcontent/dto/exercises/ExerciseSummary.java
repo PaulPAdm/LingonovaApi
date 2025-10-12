@@ -3,7 +3,7 @@ package io.github.paulpope.lingonova.learningcontent.dto.exercises;
 import io.github.paulpope.lingonova.learningcontent.ExerciseType;
 
 public record ExerciseSummary(
-        Long id,
+        long id,
         ExerciseType exerciseType
 ) implements ExerciseDto {
 }

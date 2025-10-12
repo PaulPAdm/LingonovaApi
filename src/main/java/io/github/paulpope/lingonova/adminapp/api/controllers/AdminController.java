@@ -42,6 +42,7 @@ public class AdminController {
                 .path("/api/admin-app/users/{id}")
                 .buildAndExpand(userDto.id())
                 .toUri();
+
         return ResponseEntity
                 .created(location)
                 .body(new NewUserResponse(userDto.id(), userDto.email(), request.password()));
@@ -57,6 +58,7 @@ public class AdminController {
                 .path("/api/admin-app/users/{id}")
                 .buildAndExpand(userDto.id())
                 .toUri();
+
         return ResponseEntity
                 .created(location)
                 .body(new NewUserResponse(userDto.id(), userDto.email(), request.password()));
@@ -67,7 +69,7 @@ public class AdminController {
         val query = new GetUserByIdQuery(id);
 
         UserDetails response = getUserByIdHandler.handle(query);
-        return ResponseEntity.ok().body(response);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/users")
@@ -75,7 +77,7 @@ public class AdminController {
         val query = new GetAllUsersQuery();
 
         List<UserSummary> response = getAllUsersHandler.handle(query);
-        return ResponseEntity.ok().body(response);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/users/{role}")
@@ -83,6 +85,6 @@ public class AdminController {
         val query = new GetAllUsersQuery(Role.values()[role]);
 
         List<UserSummary> response = getAllUsersHandler.handle(query);
-        return ResponseEntity.ok().body(response);
+        return ResponseEntity.ok(response);
     }
 }

@@ -1,6 +1,6 @@
 package io.github.paulpope.lingonova.learningcontent.usecases.commands;
 
-public record GetLessonsByCourseIdQuery(
+public record SearchLessonsQuery(
         long courseId
 ) {
 }

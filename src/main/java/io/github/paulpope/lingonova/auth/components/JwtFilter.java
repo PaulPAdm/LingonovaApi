@@ -6,6 +6,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
@@ -16,16 +17,12 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 
 @Component
+@RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
     public static final String BEARER_PREFIX = "Bearer ";
     public static final String HEADER_NAME = "Authorization";
 
     private final AuthenticationManager authenticationManager;
-
-    @Autowired
-    public JwtFilter(AuthenticationManager authenticationManager) {
-        this.authenticationManager = authenticationManager;
-    }
 
     @Override
     protected void doFilterInternal(
@@ -46,8 +43,6 @@ public class JwtFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader(HEADER_NAME);
         String token = authHeader.substring(BEARER_PREFIX.length());
-
-
 
         JwtPreAuthenticationToken preAuth = new JwtPreAuthenticationToken(token);
         Authentication auth = authenticationManager.authenticate(preAuth);

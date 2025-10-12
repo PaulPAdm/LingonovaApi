@@ -10,6 +10,6 @@ import io.github.paulpope.lingonova.learningcontent.ExerciseType;
         property = "type"
 )
 public interface ExerciseDto extends Dto {
-    Long id();
+    long id();
     ExerciseType exerciseType();
 }

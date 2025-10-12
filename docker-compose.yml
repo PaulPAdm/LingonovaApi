@@ -7,7 +7,7 @@ services:
     ports:
       - "8080:8080"         # Пробрасываем порт 8080 наружу
     volumes:
-      - /home/pavel_papou/app/media:/app/media
+      - /home/pavel_papou/app/media:/app/media_resources
     environment:
       SPRING_PROFILES_ACTIVE: "prod"  # Активируем профиль prod в Spring Boot
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/lingonova

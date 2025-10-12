@@ -6,7 +6,7 @@ import io.github.paulpope.lingonova.learningcontent.dto.WordDto;
 import java.util.List;
 
 public record NewWordsExerciseDto(
-        Long id,
+        long id,
         ExerciseType exerciseType,
         List<WordDto> words
 ) implements ExerciseDto {

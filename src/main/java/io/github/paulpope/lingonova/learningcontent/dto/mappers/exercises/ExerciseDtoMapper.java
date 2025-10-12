@@ -9,9 +9,6 @@ import io.github.paulpope.lingonova.learningcontent.dto.exercises.NewWordsExerci
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Component
 @RequiredArgsConstructor
 public class ExerciseDtoMapper implements ExerciseDetailsMapper, ExerciseSummaryMapper{
