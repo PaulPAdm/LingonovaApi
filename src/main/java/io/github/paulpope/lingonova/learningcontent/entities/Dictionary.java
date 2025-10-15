@@ -15,6 +15,7 @@ import java.util.List;
 @Table(name = "dictionaries", schema = "library", uniqueConstraints = {@UniqueConstraint(columnNames = {"first_language", "second_language"})})
 public class Dictionary {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NonNull

@@ -62,7 +62,7 @@ public class LibraryEditorController {
                 request.description(),
                 request.sourceLanguage(),
                 request.targetLanguage(),
-                request.courseId()
+                request.dictionaryId()
         );
 
         CourseSummary courseDto = createCourseHandler.handle(command);

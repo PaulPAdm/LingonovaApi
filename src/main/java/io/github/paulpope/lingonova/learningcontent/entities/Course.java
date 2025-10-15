@@ -40,7 +40,7 @@ public class Course {
     @OneToMany(mappedBy = "course")
     private List<Lesson> lessons = new ArrayList<>();
 
-    public Course(@NonNull String title, @NonNull Language sourceLanguage, @NonNull Language targetLanguage, @NonNull Dictionary dictionary) {
+    public Course(@NonNull String title, String description, @NonNull Language sourceLanguage, @NonNull Language targetLanguage, @NonNull Dictionary dictionary) {
         if(sourceLanguage != dictionary.getFirstLanguage() && sourceLanguage != dictionary.getSecondLanguage()) {
             throw new IllegalArgumentException("Dictionary haven't source language");
         }
@@ -50,9 +50,9 @@ public class Course {
         }
 
         this.title = title;
+        this.description = description;
         this.sourceLanguage = sourceLanguage;
         this.targetLanguage = targetLanguage;
         this.dictionary = dictionary;
-
     }
 }
