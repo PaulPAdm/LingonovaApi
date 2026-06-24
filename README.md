@@ -63,7 +63,7 @@ The API will be available on `http://localhost:8080` and Postgres on `5432`.
 ### Option B — Maven + your own PostgreSQL
 
 1. Create a database `lingonova` and a user that matches
-   `src/main/resources/application-dev.properties` (or override the values via
+   `src/main/resources/application-dev.yml` (or override the values via
    environment variables / your own profile).
 2. Run with the `dev` profile:
 
@@ -79,7 +79,7 @@ Build a jar:
 
 ## Configuration
 
-- `dev` profile — local development (`application-dev.properties`)
+- `dev` profile — local development (`application-dev.yml`)
 - `prod` profile — container deployment, configured through environment variables
   (`SPRING_DATASOURCE_*`, `MEDIA_RESOURCE_DIR`, `IMAGES_DIR`, `VIDEOS_DIR`)
 

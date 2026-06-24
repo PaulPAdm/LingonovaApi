@@ -1,7 +1,6 @@
 package io.github.paulpope.lingonova.core.repositories;
 
 import lombok.Builder;
-import lombok.val;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -16,15 +15,15 @@ public class MediaFilesRepositoryImp implements MediaFilesRepository {
     private final Path imageDirectory;
     private final Path videoDirectory;
 
-    private int lastId = 0;
+    private int lastId;
 
 
     @Override
     public int uploadImage(byte[] image) {
         try {
             Files.createDirectories(imageDirectory);
-            val fileName = String.format("image_%s.jpg", lastId);
-            val filePath = imageDirectory.resolve(fileName);
+            final String fileName = String.format("image_%s.jpg", lastId);
+            final Path filePath = imageDirectory.resolve(fileName);
             Files.write(filePath, image,  StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
             return lastId++;
         } catch (IOException e) {
@@ -34,15 +33,15 @@ public class MediaFilesRepositoryImp implements MediaFilesRepository {
 
     @Override
     public boolean isImageExistById(int id) {
-        val fileName = String.format("image_%s.jpg", id);
-        val filePath = imageDirectory.resolve(fileName);
+        final String fileName = String.format("image_%s.jpg", id);
+        final Path filePath = imageDirectory.resolve(fileName);
         return Files.exists(filePath);
     }
 
     @Override
     public Optional<byte[]> getImageById(int id) {
-        val fileName = String.format("image_%s.jpg", id);
-        val filePath = imageDirectory.resolve(fileName);
+        final String fileName = String.format("image_%s.jpg", id);
+        final Path filePath = imageDirectory.resolve(fileName);
 
         try {
             return Optional.of(Files.readAllBytes(filePath));

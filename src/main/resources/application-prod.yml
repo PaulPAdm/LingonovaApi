@@ -1,0 +1,14 @@
+# Prod overrides. Datasource credentials and the super admin seed
+# (SPRING_DATASOURCE_*, SUPER_ADMIN_*) are provided via environment variables.
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: temulangapp@gmail.com
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true

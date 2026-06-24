@@ -1,36 +1,27 @@
-version: "3.9"
-
 services:
-  lingonova-app:
+  api:
     build: .
-    container_name: lingonova-app
     ports:
-      - "8080:8080"         # Пробрасываем порт 8080 наружу
+      - "8080:8080"
     volumes:
-      - /home/pavel_papou/app/media:/app/media_resources
+      - ./media:/app/media_resources
+    env_file:
+      - .env
     environment:
-      SPRING_PROFILES_ACTIVE: "prod"  # Активируем профиль prod в Spring Boot
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/lingonova
-      SPRING_DATASOURCE_USERNAME: api_user
-      SPRING_DATASOURCE_PASSWORD: 48562309
-      MEDIA_RESOURCE_DIR: media_resources
-      IMAGES_DIR: images
-      VIDEOS_DIR: videos
+      SPRING_PROFILES_ACTIVE: "prod"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
     depends_on:
-      - postgres-db         # Ждём, пока запустится база данных
+      - postgres
 
-  postgres-db:
+  postgres:
     image: postgres:17
-    container_name: lingonova-postgres
     restart: always
-    environment:
-      POSTGRES_DB: lingonova
-      POSTGRES_USER: api_user
-      POSTGRES_PASSWORD: 48562309
-    ports:
-      - "5432:5432"
+    env_file:
+      - .env
+    expose:
+      - "5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data   # Сохраняем данные вне контейнера
+      - postgres:/var/lib/postgresql/data
 
 volumes:
-  pgdata:
+  postgres:

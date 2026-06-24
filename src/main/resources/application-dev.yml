@@ -1,0 +1,29 @@
+debug: true
+
+# Local-only super admin seed (consumed by SuperAdminBootstrap)
+SUPER_ADMIN_EMAIL: admin@lingonova.local
+SUPER_ADMIN_PASSWORD: admin
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lingonova
+    username: api_user
+    password: postgres
+
+  # Mailpit from docker-compose.dev.yml — catches all mail, UI at http://localhost:8025
+  mail:
+    host: localhost
+    port: 1025
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+logging:
+  level:
+    org.springframework: off
+    org.springframework.boot.autoconfigure: off
+    org.springframework.security.authentication: debug
+    org.springframework.security.web.authentication: debug

@@ -1,6 +1,10 @@
-FROM mcr.microsoft.com/openjdk/jdk:21-ubuntu
-LABEL authors="Pavel Popov"
-
+FROM maven:3.9-eclipse-temurin-21 AS builder
 WORKDIR /app
-COPY target/Lingonova-0.0.1-SNAPSHOT.jar app.jar
+COPY pom.xml .
+COPY src ./src
+Run mvn package
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=builder /app/target/*.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]

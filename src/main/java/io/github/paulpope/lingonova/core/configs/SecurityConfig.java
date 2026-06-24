@@ -78,6 +78,7 @@ public class SecurityConfig {
 
     @Bean
     public CodeHasher codeHasher() {
+        // TODO: move this HMAC key to an environment variable / config, don't hardcode it
         return new Base64HmacHasher("Secret");
     }
 
