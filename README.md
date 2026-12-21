@@ -1,5 +1,7 @@
 # Lingonova API
 
+**Status:** working backend, automated tests planned · **Stack:** Java, Spring Boot, PostgreSQL
+
 Backend for **Lingonova**, a language-learning platform. The service exposes a REST API
 that powers three clients: a mobile learner app, a content-authoring desktop editor, and
 an admin panel.
@@ -96,3 +98,8 @@ Planned:
 - Refresh tokens
 - Move all secrets to environment variables / a secrets manager
 - CI pipeline (build + test on every push)
+
+## Related projects
+
+- [Lingonova (Android)](https://github.com/PaulPAdm/LingonovaApp): learner app
+- [Lingonova Editor](https://github.com/PaulPAdm/LingonovaEditor): desktop content-authoring tool
