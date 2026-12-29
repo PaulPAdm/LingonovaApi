@@ -11,7 +11,7 @@ an admin panel.
 
 ## Tech stack
 
-- **Java 21**, **Spring Boot 3.4**
+- **Java 25**, **Spring Boot 3.5**
 - Spring Web (MVC), Spring Data JPA / Hibernate, **PostgreSQL**
 - Spring Security with a custom **JWT** filter and pre-authentication provider (stateless)
 - Spring Mail (email verification codes)
